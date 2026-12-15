@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bedford Boys season standings</title>
+<meta name="claude:search" content="Season-long USPSA standings for a club's monthly matches, ranked by division. Pick a division, search for a shooter and open a row to see every match score. Looks like a ruled league table on warm stone paper with brick-red highlights. Also called a points race, series leaderboard or club championship table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5f5a53,#a59e95);--rule:light-dark(#d3cec6,#3a3530);--brick:light-dark(#c8371e,#ef6a4f);--on-brick:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--ink);color:var(--bg)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 12px;font-weight:800}
+header p{margin:0;max-width:62ch;opacity:.85}
+.lead{background:var(--brick);color:var(--on-brick);padding:16px 20px;border-radius:4px;min-width:220px}
+.lead small{display:block;font-size:13px;opacity:.9}
+.lead b{display:block;font-size:24px;line-height:1.2}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+nav button{font:inherit;font-weight:500;min-height:44px;padding:8px 14px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:4px;cursor:pointer}
+nav button span{color:var(--mute);margin-left:6px}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button[aria-pressed=true] span{color:inherit;opacity:.7}
+button:focus-visible,input:focus-visible,tr:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bar h2{margin:0;font-size:clamp(24px,3.5vw,34px);line-height:1.1}
+input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--panel);color:var(--ink);width:min(100%,280px)}
+.scroll{overflow-x:auto;background:var(--panel);border-radius:4px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font-size:13px;font-weight:500;color:var(--mute);border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.rk{font-weight:700;width:3em}
+td.nm{white-space:normal;font-weight:500}
+tbody tr.row{cursor:pointer}
+tbody tr.row:hover{background:light-dark(#f5f2ed,#2a2622)}
+tbody tr.top td.rk,tbody tr.top td.pts{color:var(--brick)}
+td.pts{font-weight:700}
+tr.det td{background:light-dark(#f5f2ed,#2a2622);white-space:normal;padding:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--rule);background:var(--panel);border-radius:4px;padding:6px 10px;font-size:14px}
+.chip b{display:block;font-size:17px}
+.chip.out{opacity:.55}
+.empty{padding:24px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.mlist{list-style:none;margin:0;padding:0}
+.mlist li{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.mlist time{color:var(--mute)}
+.note{font-size:14px;color:var(--mute)}
+.tag{font-size:13px;color:var(--brick)}
+h3{font-size:22px;margin:0 0 12px}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:700px){header .wrap{grid-template-columns:minmax(0,1fr)}.hide-sm{display:none}th,td{padding:10px 8px}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1 id="title">Bedford Boys season standings</h1>
+   <p id="sub">USPSA monthly matches at Bedford Rifle and Revolver Club, ranked within each division.</p>
+  </div>
+  <div class="lead" id="lead"></div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap">
+  <nav id="divs" aria-label="Divisions"></nav>
+  <div class="bar">
+   <h2 id="divname"></h2>
+   <input type="search" id="q" placeholder="Find a shooter" aria-label="Find a shooter">
+  </div>
+  <div class="scroll">
+   <table>
+    <thead><tr><th>#</th><th>Name</th><th class="hide-sm">Class</th><th class="n">Points</th><th class="n">Matches</th><th class="n">Per match</th></tr></thead>
+    <tbody id="rows"></tbody>
+   </table>
+  </div>
+  <p class="note">Tap a shooter to see each match. Class is from their latest match.</p>
+ </div>
+</main>
+
+<section class="band" style="background:var(--panel)">
+ <div class="wrap grid">
+  <div>
+   <h3>How the points work</h3>
+   <p>Every match, each shooter gets their percent of the division winner: the winner scores 100, someone at 85% of the winner's points scores 85. Stage points are worked out within the division, the same way PractiScore's division results do it.</p>
+   <p>Your season total is the sum of your best <b class="bn"></b> match scores, so a missed month or a bad day doesn't sink you, but showing up still counts. <i>Per match</i> is that total divided by the number of matches counted.</p>
+   <p class="note">If you shot the same division twice at one match, your better run counts. A DQ scores 0 for that match.</p>
+  </div>
+  <div>
+   <h3>Matches this season</h3>
+   <ul class="mlist" id="mlist"></ul>
+  </div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const DATA = /*DATA*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const fmtDate = d => { const [y,m,dd] = d.split('-').map(Number); return new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); };
+const shortName = n => n.replace(/\(.*?\)/g,'').replace(/^BRRC\s+/i,'').replace(/\s+/g,' ').trim();
+const mById = Object.fromEntries(DATA.matches.map(m => [m.id, m]));
+const year = DATA.matches.length ? DATA.matches[DATA.matches.length-1].date.slice(0,4) : '';
+let cur = null, open = null;
+
+$('#title').textContent = `Bedford Boys ${year} season standings`;
+document.querySelectorAll('.bn').forEach(e => e.textContent = DATA.bestN);
+const last = DATA.matches[DATA.matches.length-1];
+$('#lead').innerHTML = last ? `<small>Updated through</small><b>${esc(fmtDate(last.date))}</b><small>${DATA.matches.length} match${DATA.matches.length>1?'es':''} · ${DATA.matches.length>DATA.bestN?`best ${DATA.bestN} count`:'every match counts'}</small>` : '<b>No matches yet</b>';
+
+$('#divs').innerHTML = DATA.divisions.map(d =>
+  `<button type="button" id="d-${slug(d.division)}" data-d="${esc(d.division)}" aria-pressed="false">${esc(d.division)}<span>${d.standings.length}</span></button>`).join('');
+$('#divs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) location.hash = slug(b.dataset.d); });
+
+$('#mlist').innerHTML = DATA.matches.slice().reverse().map(m =>
+  `<li><time>${esc(fmtDate(m.date))}</time><span>${esc(shortName(m.name))}${m.official ? '' : '<br><span class="tag">From the saved results page; scores may move a few tenths once the official report is loaded</span>'}</span><span class="note">${m.shooters} shooters</span></li>`).join('');
+$('#foot').textContent = `Scores from PractiScore results. ${DATA.matches.length} match${DATA.matches.length===1?'':'es'} loaded.`;
+
+function render() {
+  const d = DATA.divisions.find(x => x.division === cur);
+  if (!d) return;
+  document.querySelectorAll('#divs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === cur));
+  $('#divname').textContent = d.division;
+  const q = $('#q').value.trim().toLowerCase();
+  let rank = 0, prev = null;
+  const rows = d.standings.map((s, i) => { if (s.points !== prev) rank = i + 1; prev = s.points; return {...s, rank}; })
+    .filter(s => !q || s.name.toLowerCase().includes(q));
+  if (!rows.length) { $('#rows').innerHTML = `<tr><td colspan="6" class="empty">No shooter matching “${esc(q)}” in ${esc(d.division)}.</td></tr>`; return; }
+  $('#rows').innerHTML = rows.map(s => {
+    const key = d.division + '|' + s.name;
+    const ids = Object.keys(s.scores).sort((a,b) => s.scores[b]-s.scores[a]);
+    const counted = new Set(ids.slice(0, DATA.bestN));
+    const det = open === key ? `<tr class="det"><td colspan="6"><div class="chips">${
+      Object.keys(s.scores).sort().map(id => `<div class="chip${counted.has(id)?'':' out'}"><b>${s.scores[id].toFixed(2)}%</b>${esc(fmtDate(mById[id].date))}${counted.has(id)?'':' · not counted'}</div>`).join('')
+    }</div>${s.member ? `<p class="note" style="margin:10px 0 0">USPSA ${esc(s.member)}</p>` : ''}</td></tr>` : '';
+    return `<tr class="row${s.rank<=3?' top':''}" tabindex="0" data-k="${esc(key)}" aria-expanded="${open===key}"><td class="rk">${s.rank}</td><td class="nm">${esc(s.name)}</td><td class="hide-sm">${esc(s.class)}</td><td class="n pts">${s.points.toFixed(1)}</td><td class="n">${s.matches}</td><td class="n">${s.avg.toFixed(1)}</td></tr>${det}`;
+  }).join('');
+}
+function toggle(tr) { const k = tr.dataset.k; open = open === k ? null : k; render(); const el = document.querySelector(`tr[data-k="${CSS.escape(k)}"]`); el && el.focus(); }
+$('#rows').addEventListener('click', e => { const tr = e.target.closest('tr.row'); if (tr) toggle(tr); });
+$('#rows').addEventListener('keydown', e => { const tr = e.target.closest('tr.row'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(tr); } });
+$('#q').addEventListener('input', render);
+function route() {
+  const h = location.hash.slice(1);
+  const d = DATA.divisions.find(x => slug(x.division) === h) || DATA.divisions[0];
+  if (d) { if (cur !== d.division) open = null; cur = d.division; render(); }
+}
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
