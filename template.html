@@ -71,6 +71,7 @@ footer{color:var(--mute);font-size:14px}
  input[type=search]{width:100%}
  .hide-sm{display:none}
  .lg{display:none}.sm{display:inline}
+ .cls{color:var(--mute);font-weight:400;font-size:13px;white-space:nowrap}
  th,td{padding:10px 6px;font-size:15px}
  th{font-size:12px}
  th:first-child,td:first-child{padding-left:10px}
@@ -82,7 +83,7 @@ footer{color:var(--mute);font-size:14px}
  .mlist li{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
  .mlist li>span:first-of-type{grid-column:1/-1;grid-row:2}
 }
-@media(max-width:360px){th,td{padding-inline:4px;font-size:14px}th:first-child,td:first-child{padding-left:8px}th:last-child,td:last-child{padding-right:8px}}
+@media(max-width:360px){.cls{white-space:normal}th,td{padding-inline:4px;font-size:14px}th:first-child,td:first-child{padding-left:8px}th:last-child,td:last-child{padding-right:8px}}
 </style>
 </head>
 <body>
@@ -173,7 +174,7 @@ function render() {
     const det = open === key ? `<tr class="det"><td colspan="6"><div class="chips">${
       Object.keys(s.scores).sort().map(id => `<div class="chip${counted.has(id)?'':' out'}"><b>${s.scores[id].toFixed(2)}%</b>${esc(fmtDate(mById[id].date))}${counted.has(id)?'':' · not counted'}</div>`).join('')
     }</div>${s.member ? `<p class="note" style="margin:10px 0 0">USPSA ${esc(s.member)}</p>` : ''}</td></tr>` : '';
-    return `<tr class="row${s.rank<=3?' top':''}" tabindex="0" data-k="${esc(key)}" aria-expanded="${open===key}"><td class="rk">${s.rank}</td><td class="nm">${esc(s.name)}</td><td class="hide-sm">${esc(s.class)}</td><td class="n pts">${s.points.toFixed(1)}</td><td class="n">${s.matches}</td><td class="n">${s.avg.toFixed(1)}</td></tr>${det}`;
+    return `<tr class="row${s.rank<=3?' top':''}" tabindex="0" data-k="${esc(key)}" aria-expanded="${open===key}"><td class="rk">${s.rank}</td><td class="nm">${esc(s.name)}${s.class ? `<span class="cls sm"> · ${esc(s.class)}</span>` : ''}</td><td class="hide-sm">${esc(s.class)}</td><td class="n pts">${s.points.toFixed(1)}</td><td class="n">${s.matches}</td><td class="n">${s.avg.toFixed(1)}</td></tr>${det}`;
   }).join('');
 }
 function toggle(tr) { const k = tr.dataset.k; open = open === k ? null : k; render(); const el = document.querySelector(`tr[data-k="${CSS.escape(k)}"]`); el && el.focus(); }
