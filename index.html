@@ -43,7 +43,7 @@ tbody tr.row:hover{background:light-dark(#f5f2ed,#2a2622)}
 tbody tr.top td.rk,tbody tr.top td.pts{color:var(--brick)}
 td.pts{font-weight:700}
 tr.det td{background:light-dark(#f5f2ed,#2a2622);white-space:normal;padding:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
 .chip{border:1px solid var(--rule);background:var(--panel);border-radius:4px;padding:6px 10px;font-size:14px}
 .chip b{display:block;font-size:17px}
 .chip.out{opacity:.55}
@@ -56,7 +56,33 @@ tr.det td{background:light-dark(#f5f2ed,#2a2622);white-space:normal;padding:12px
 .tag{font-size:13px;color:var(--brick)}
 h3{font-size:22px;margin:0 0 12px}
 footer{color:var(--mute);font-size:14px}
-@media(max-width:700px){header .wrap{grid-template-columns:minmax(0,1fr)}.hide-sm{display:none}th,td{padding:10px 8px}}
+.sm{display:none}
+@media(max-width:700px){
+ header .wrap{grid-template-columns:minmax(0,1fr);gap:16px}
+ h1{margin-bottom:8px}
+ header p{font-size:15px}
+ .lead{min-width:0;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+ .lead b{font-size:18px}
+ .lead small:last-child{flex-basis:100%}
+ nav{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}
+ nav::-webkit-scrollbar{display:none}
+ nav button{flex:none;scroll-snap-align:start;white-space:nowrap}
+ .bar{flex-direction:column;align-items:stretch}
+ input[type=search]{width:100%}
+ .hide-sm{display:none}
+ .lg{display:none}.sm{display:inline}
+ th,td{padding:10px 6px;font-size:15px}
+ th{font-size:12px}
+ th:first-child,td:first-child{padding-left:10px}
+ th:last-child,td:last-child{padding-right:10px}
+ td.rk{width:2.2em}
+ tr.det td{padding:10px}
+ .chip{padding:6px 8px;font-size:13px}
+ .chip b{font-size:16px}
+ .mlist li{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+ .mlist li>span:first-of-type{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:360px){th,td{padding-inline:4px;font-size:14px}th:first-child,td:first-child{padding-left:8px}th:last-child,td:last-child{padding-right:8px}}
 </style>
 </head>
 <body>
@@ -79,7 +105,7 @@ footer{color:var(--mute);font-size:14px}
   </div>
   <div class="scroll">
    <table>
-    <thead><tr><th>#</th><th>Name</th><th class="hide-sm">Class</th><th class="n">Points</th><th class="n">Matches</th><th class="n">Per match</th></tr></thead>
+    <thead><tr><th>#</th><th>Name</th><th class="hide-sm">Class</th><th class="n">Points</th><th class="n"><span class="lg">Matches</span><span class="sm" aria-hidden="true">Mtch</span></th><th class="n"><span class="lg">Per match</span><span class="sm" aria-hidden="true">Avg</span></th></tr></thead>
     <tbody id="rows"></tbody>
    </table>
   </div>
@@ -133,6 +159,7 @@ function render() {
   const d = DATA.divisions.find(x => x.division === cur);
   if (!d) return;
   document.querySelectorAll('#divs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === cur));
+  const ab = document.querySelector('#divs button[aria-pressed=true]'); if (ab && ab.parentNode.scrollWidth > ab.parentNode.clientWidth) ab.parentNode.scrollTo({left: ab.offsetLeft - ab.parentNode.offsetLeft - 16, behavior: 'smooth'});
   $('#divname').textContent = d.division;
   const q = $('#q').value.trim().toLowerCase();
   let rank = 0, prev = null;
