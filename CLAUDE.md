@@ -4,7 +4,7 @@ Year-long USPSA standings for Bedford Boys Practical Shooters (club VA46). GitHu
 
 ## When the user pastes a PractiScore report (text starting with `$PRACTISCORE`)
 1. Save it exactly as pasted, from `$PRACTISCORE` through `$END`, to `matches/YYYY-MM Month.txt`, using the match date.
-2. Run `python3 standings.py`. This rebuilds `data.json` and `index.html`.
+2. Run `python3 standings.py`. This rebuilds `data.json`, `index.html` and `alt.html` (a trial view ranked by average match %, 4+ matches to rank).
 3. Check the result: for each `E` row, the score `standings.parse_report` computes should equal that row's Match Points (column 11). The exceptions are entries that never shot a stage and aren't DQ'd: those are skipped on purpose.
 4. Commit and push to `main`. The site updates by itself.
 5. Tell the user who now leads each division, and point out anything odd: a name entered two ways (add it to `ALIASES`), or a member number that looks junk.
