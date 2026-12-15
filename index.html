@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bedford Boys season standings</title>
+<title>Bedford Boys Season Standings</title>
 <meta name="claude:search" content="Season-long USPSA standings for a club's monthly matches, ranked by division. Pick a division, search for a shooter and open a row to see every match score. Looks like a ruled league table on warm stone paper with brick-red highlights. Also called a points race, series leaderboard or club championship table.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -63,7 +63,7 @@ footer{color:var(--mute);font-size:14px}
 <header class="band">
  <div class="wrap">
   <div>
-   <h1 id="title">Bedford Boys season standings</h1>
+   <h1 id="title">Bedford Boys Season Standings</h1>
    <p id="sub">USPSA monthly matches at Bedford Rifle and Revolver Club, ranked within each division.</p>
   </div>
   <div class="lead" id="lead"></div>
@@ -116,7 +116,7 @@ const mById = Object.fromEntries(DATA.matches.map(m => [m.id, m]));
 const year = DATA.matches.length ? DATA.matches[DATA.matches.length-1].date.slice(0,4) : '';
 let cur = null, open = null;
 
-$('#title').textContent = `Bedford Boys ${year} season standings`;
+$('#title').textContent = `Bedford Boys ${year} Season Standings`;
 document.querySelectorAll('.bn').forEach(e => e.textContent = DATA.bestN);
 const last = DATA.matches[DATA.matches.length-1];
 $('#lead').innerHTML = last ? `<small>Updated through</small><b>${esc(fmtDate(last.date))}</b><small>${DATA.matches.length} match${DATA.matches.length>1?'es':''} · ${DATA.matches.length>DATA.bestN?`best ${DATA.bestN} count`:'every match counts'}</small>` : '<b>No matches yet</b>';
