@@ -1,6 +1,6 @@
 # Bedford Boys season standings
 
-Year-long USPSA standings for Bedford Boys Practical Shooters (club VA46). GitHub Pages serves `index.html` from `main`, at https://andrewcojo.github.io/brrc-standings/
+Year-long USPSA standings for Bedford Boys Practical Shooters (club VA46). GitHub Pages serves `index.html` from `main`, at https://bedford-boys.github.io/brrc-standings/
 
 ## When the user pastes a PractiScore report (text starting with `$PRACTISCORE`)
 1. Save it exactly as pasted, from `$PRACTISCORE` through `$END`, to `matches/YYYY-MM Month.txt`, using the match date.
