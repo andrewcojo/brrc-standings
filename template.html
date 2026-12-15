@@ -98,7 +98,8 @@ tbody tr.row.out td.pts{font-weight:500}
   <div>
    <h1 id="title">Bedford Boys Season Standings</h1>
    <p id="sub">USPSA monthly matches at Bedford Rifle and Revolver Club, ranked within each division.</p>
-   <p class="view alt">Trial view, ranked by average match %. <a id="back" href="./">See the official standings</a></p>
+   <p class="view alt">Ranked by average match %. <a class="other" href="points.html">See the best-<span class="bn"></span> points standings</a></p>
+   <p class="view pts-only">Backup view, ranked by best-<span class="bn"></span> points. <a class="other" href="./">Back to the main standings</a></p>
   </div>
   <div class="lead" id="lead"></div>
  </div>
@@ -164,8 +165,8 @@ let cur = null, open = null;
 $('#title').textContent = `Bedford Boys ${year} Season Standings`;
 document.querySelectorAll('.bn').forEach(e => e.textContent = DATA.bestN);
 document.querySelectorAll('.mn').forEach(e => e.textContent = MIN);
+if (MODE !== 'alt') document.title = document.title.replace('Season Standings', 'Points Standings (Backup)');
 if (MODE === 'alt') {
-  document.title = document.title.replace('Season Standings', 'Standings by Average %');
   $('#head').innerHTML = '<tr><th>#</th><th>Name</th><th class="hide-sm">Class</th><th class="n"><span class="lg">Average %</span><span class="sm" aria-hidden="true">Avg %</span></th><th class="n"><span class="lg">Matches</span><span class="sm" aria-hidden="true">Mtch</span></th><th class="n"><span class="lg">Top 10s</span><span class="sm" aria-hidden="true">Top 10</span></th></tr>';
 }
 const last = DATA.matches[DATA.matches.length-1];
@@ -229,7 +230,7 @@ function route() {
   const h = location.hash.slice(1);
   const d = DATA.divisions.find(x => slug(x.division) === h) || DATA.divisions[0];
   if (d) { if (cur !== d.division) open = null; cur = d.division; render(); }
-  const bk = $('#back'); if (bk && d) bk.href = './#' + slug(d.division);
+  document.querySelectorAll('a.other').forEach(a => a.href = a.getAttribute('href').split('#')[0] + '#' + slug(d.division));
 }
 addEventListener('hashchange', route);
 route();
