@@ -4,45 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bedford Boys Season Standings</title>
-<meta name="claude:search" content="Season-long USPSA standings for a club's monthly matches, ranked by division. Pick a division, search for a shooter and open a row to see every match score. Looks like a ruled league table on warm stone paper with brick-red highlights. Also called a points race, series leaderboard or club championship table.">
+<meta name="claude:search" content="Season-long USPSA standings for a club's monthly matches, ranked by division. Pick a division, search for a shooter and open a row to see every match score. A clean navy, red and white league table with condensed sporty headings. Also called a points race, series leaderboard or club championship table.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5f5a53,#a59e95);--rule:light-dark(#d3cec6,#3a3530);--brick:light-dark(#c8371e,#ef6a4f);--on-brick:#fff}
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f8,#0b1220);--panel:light-dark(#fff,#121c30);--ink:light-dark(#0f1e3d,#e6ebf3);--mute:light-dark(#5b6579,#97a3b8);--rule:light-dark(#dbe0e8,#25314a);--navy:light-dark(#14295c,#0f1d3d);--red:light-dark(#bf1e2e,#ff5c66);--tint:light-dark(#eef2f8,#18243b);--head:"Barlow Condensed","Arial Narrow",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-header{background:var(--ink);color:var(--bg)}
+header{background:var(--navy);color:#fff;border-bottom:5px solid var(--red)}
 header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
-h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 12px;font-weight:800}
+h1,h2,h3{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(36px,6.5vw,60px);line-height:1;margin:0 0 12px}
 header p{margin:0;max-width:62ch;opacity:.85}
-.lead{background:var(--brick);color:var(--on-brick);padding:16px 20px;border-radius:4px;min-width:220px}
+.lead{border-left:4px solid var(--red);padding:4px 0 4px 16px;min-width:220px}
 .lead small{display:block;font-size:13px;opacity:.9}
-.lead b{display:block;font-size:24px;line-height:1.2}
+.lead b{display:block;font-family:var(--head);font-size:28px;line-height:1.15;text-transform:uppercase}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 nav button{font:inherit;font-weight:500;min-height:44px;padding:8px 14px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:4px;cursor:pointer}
 nav button span{color:var(--mute);margin-left:6px}
-nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--red)}
 nav button[aria-pressed=true] span{color:inherit;opacity:.7}
-button:focus-visible,input:focus-visible,tr:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+button:focus-visible,input:focus-visible,tr:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .bar h2{margin:0;font-size:clamp(24px,3.5vw,34px);line-height:1.1}
 input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--panel);color:var(--ink);width:min(100%,280px)}
 .scroll{overflow-x:auto;background:var(--panel);border-radius:4px}
 table{width:100%;border-collapse:collapse}
 th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--rule);white-space:nowrap}
-th{font-size:13px;font-weight:500;color:var(--mute);border-bottom:2px solid var(--ink)}
+th{font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid light-dark(#14295c,#5b6f99)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 td.rk{font-weight:700;width:3em}
 td.nm{white-space:normal;font-weight:500}
 tbody tr.row{cursor:pointer}
-tbody tr.row:hover{background:light-dark(#f5f2ed,#2a2622)}
-tbody tr.top td.rk,tbody tr.top td.pts{color:var(--brick)}
+tbody tr.row:hover{background:var(--tint)}
+tbody tr.top td.rk,tbody tr.top td.pts{color:var(--red)}
 td.pts{font-weight:700}
-tr.det td{background:light-dark(#f5f2ed,#2a2622);white-space:normal;padding:12px}
+tr.det td{background:var(--tint);white-space:normal;padding:12px}
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
 .chip{border:1px solid var(--rule);background:var(--panel);border-radius:4px;padding:6px 10px;font-size:14px}
 .chip b{display:block;font-size:17px}
@@ -53,7 +54,7 @@ tr.det td{background:light-dark(#f5f2ed,#2a2622);white-space:normal;padding:12px
 .mlist li{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
 .mlist time{color:var(--mute)}
 .note{font-size:14px;color:var(--mute)}
-.tag{font-size:13px;color:var(--brick)}
+.tag{font-size:13px;color:var(--red)}
 h3{font-size:22px;margin:0 0 12px}
 footer{color:var(--mute);font-size:14px}
 :root:not([data-mode=alt]) .alt,:root[data-mode=alt] .pts-only{display:none}
@@ -66,8 +67,8 @@ tbody tr.row.out td.pts{font-weight:500}
  header .wrap{grid-template-columns:minmax(0,1fr);gap:16px}
  h1{margin-bottom:8px}
  header p{font-size:15px}
- .lead{min-width:0;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
- .lead b{font-size:18px}
+ .lead{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+ .lead b{font-size:22px}
  .lead small:last-child{flex-basis:100%}
  nav{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}
  nav::-webkit-scrollbar{display:none}
