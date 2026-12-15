@@ -56,6 +56,11 @@ tr.det td{background:light-dark(#f5f2ed,#2a2622);white-space:normal;padding:12px
 .tag{font-size:13px;color:var(--brick)}
 h3{font-size:22px;margin:0 0 12px}
 footer{color:var(--mute);font-size:14px}
+:root:not([data-mode=alt]) .alt,:root[data-mode=alt] .pts-only{display:none}
+header a{color:inherit}
+.view{margin:10px 0 0;font-size:14px;opacity:.85}
+tbody tr.row.out td{color:var(--mute)}
+tbody tr.row.out td.pts{font-weight:500}
 .sm{display:none}
 @media(max-width:700px){
  header .wrap{grid-template-columns:minmax(0,1fr);gap:16px}
@@ -92,6 +97,7 @@ footer{color:var(--mute);font-size:14px}
   <div>
    <h1 id="title">Bedford Boys Season Standings</h1>
    <p id="sub">USPSA monthly matches at Bedford Rifle and Revolver Club, ranked within each division.</p>
+   <p class="view alt">Trial view, ranked by average match %. <a id="back" href="./">See the official standings</a></p>
   </div>
   <div class="lead" id="lead"></div>
  </div>
@@ -106,7 +112,7 @@ footer{color:var(--mute);font-size:14px}
   </div>
   <div class="scroll">
    <table>
-    <thead><tr><th>#</th><th>Name</th><th class="hide-sm">Class</th><th class="n">Points</th><th class="n"><span class="lg">Matches</span><span class="sm" aria-hidden="true">Mtch</span></th><th class="n"><span class="lg">Per match</span><span class="sm" aria-hidden="true">Avg</span></th></tr></thead>
+    <thead id="head"><tr><th>#</th><th>Name</th><th class="hide-sm">Class</th><th class="n">Points</th><th class="n"><span class="lg">Matches</span><span class="sm" aria-hidden="true">Mtch</span></th><th class="n"><span class="lg">Per match</span><span class="sm" aria-hidden="true">Avg</span></th></tr></thead>
     <tbody id="rows"></tbody>
    </table>
   </div>
@@ -117,10 +123,19 @@ footer{color:var(--mute);font-size:14px}
 <section class="band" style="background:var(--panel)">
  <div class="wrap grid">
   <div>
+   <div class="pts-only">
    <h3>How the points work</h3>
    <p>Every match, each shooter gets their percent of the division winner: the winner scores 100, someone at 85% of the winner's points scores 85. Stage points are worked out within the division, the same way PractiScore's division results do it.</p>
    <p>Your season total is the sum of your best <b class="bn"></b> match scores, so a missed month or a bad day doesn't sink you, but showing up still counts. <i>Per match</i> is that total divided by the number of matches counted.</p>
    <p class="note">If you shot the same division twice at one match, your better run counts. A DQ scores 0 for that match.</p>
+   </div>
+   <div class="alt">
+   <h3>How this view works</h3>
+   <p>Every match, each shooter gets their percent of the division winner: the winner scores 100, someone at 85% of the winner's points scores 85.</p>
+   <p>Your <i>Average %</i> is the plain average of every match you shot in that division this season. You need at least <b class="mn"></b> matches in a division to be ranked; shooters with fewer are listed below, greyed out.</p>
+   <p><i>Top 10s</i> counts the matches where you finished in your division's top 10. In a division with 10 or fewer shooters at a match, everyone who shot it gets one.</p>
+   <p class="note">If you shot the same division twice at one match, your better run counts. A DQ scores 0 and counts toward your average.</p>
+   </div>
   </div>
   <div>
    <h3>Matches this season</h3>
@@ -134,6 +149,8 @@ footer{color:var(--mute);font-size:14px}
 <script>
 {
 const DATA = /*DATA*/null;
+const MODE = /*MODE*/'points', MIN = 4;
+document.documentElement.dataset.mode = MODE;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -145,8 +162,13 @@ let cur = null, open = null;
 
 $('#title').textContent = `Bedford Boys ${year} Season Standings`;
 document.querySelectorAll('.bn').forEach(e => e.textContent = DATA.bestN);
+document.querySelectorAll('.mn').forEach(e => e.textContent = MIN);
+if (MODE === 'alt') {
+  document.title = document.title.replace('Season Standings', 'Standings by Average %');
+  $('#head').innerHTML = '<tr><th>#</th><th>Name</th><th class="hide-sm">Class</th><th class="n"><span class="lg">Average %</span><span class="sm" aria-hidden="true">Avg %</span></th><th class="n"><span class="lg">Matches</span><span class="sm" aria-hidden="true">Mtch</span></th><th class="n"><span class="lg">Top 10s</span><span class="sm" aria-hidden="true">Top 10</span></th></tr>';
+}
 const last = DATA.matches[DATA.matches.length-1];
-$('#lead').innerHTML = last ? `<small>Updated through</small><b>${esc(fmtDate(last.date))}</b><small>${DATA.matches.length} match${DATA.matches.length>1?'es':''} · ${DATA.matches.length>DATA.bestN?`best ${DATA.bestN} count`:'every match counts'}</small>` : '<b>No matches yet</b>';
+$('#lead').innerHTML = last ? `<small>Updated through</small><b>${esc(fmtDate(last.date))}</b><small>${DATA.matches.length} match${DATA.matches.length>1?'es':''} · ${MODE === 'alt' ? `average % · ${MIN}+ matches to rank` : DATA.matches.length>DATA.bestN?`best ${DATA.bestN} count`:'every match counts'}</small>` : '<b>No matches yet</b>';
 
 $('#divs').innerHTML = DATA.divisions.map(d =>
   `<button type="button" id="d-${slug(d.division)}" data-d="${esc(d.division)}" aria-pressed="false">${esc(d.division)}<span>${d.standings.length}</span></button>`).join('');
@@ -163,18 +185,39 @@ function render() {
   const ab = document.querySelector('#divs button[aria-pressed=true]'); if (ab && ab.parentNode.scrollWidth > ab.parentNode.clientWidth) ab.parentNode.scrollTo({left: ab.offsetLeft - ab.parentNode.offsetLeft - 16, behavior: 'smooth'});
   $('#divname').textContent = d.division;
   const q = $('#q').value.trim().toLowerCase();
-  let rank = 0, prev = null;
-  const rows = d.standings.map((s, i) => { if (s.points !== prev) rank = i + 1; prev = s.points; return {...s, rank}; })
-    .filter(s => !q || s.name.toLowerCase().includes(q));
+  const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th','st','nd','rd'][n % 10] || 'th');
+  let all;
+  if (MODE === 'alt') {
+    const field = {};
+    d.standings.forEach(s => Object.entries(s.scores).forEach(([id, v]) => (field[id] ||= []).push(v)));
+    const place = (id, v) => 1 + field[id].filter(x => x > v).length;
+    all = d.standings.map(s => {
+      const ids = Object.keys(s.scores), vals = Object.values(s.scores);
+      return {...s, mean: vals.reduce((a, b) => a + b, 0) / vals.length,
+              top10: ids.filter(id => place(id, s.scores[id]) <= 10).length,
+              places: Object.fromEntries(ids.map(id => [id, [place(id, s.scores[id]), field[id].length]])),
+              ok: s.matches >= MIN};
+    }).sort((a, b) => (b.ok - a.ok) || (b.mean - a.mean) || (b.top10 - a.top10) || a.name.localeCompare(b.name));
+    let rank = 0, prev = null;
+    all.forEach((s, i) => { if (!s.ok) { s.rank = '–'; return; } const k = s.mean.toFixed(1); if (k !== prev) rank = i + 1; prev = k; s.rank = rank; });
+  } else {
+    let rank = 0, prev = null;
+    all = d.standings.map((s, i) => { if (s.points !== prev) rank = i + 1; prev = s.points; return {...s, rank, ok: true}; });
+  }
+  const rows = all.filter(s => !q || s.name.toLowerCase().includes(q));
   if (!rows.length) { $('#rows').innerHTML = `<tr><td colspan="6" class="empty">No shooter matching “${esc(q)}” in ${esc(d.division)}.</td></tr>`; return; }
   $('#rows').innerHTML = rows.map(s => {
     const key = d.division + '|' + s.name;
     const ids = Object.keys(s.scores).sort((a,b) => s.scores[b]-s.scores[a]);
-    const counted = new Set(ids.slice(0, DATA.bestN));
+    const counted = new Set(MODE === 'alt' ? ids : ids.slice(0, DATA.bestN));
+    const sub = id => MODE === 'alt' ? ` · ${ord(s.places[id][0])} of ${s.places[id][1]}` : counted.has(id) ? '' : ' · not counted';
     const det = open === key ? `<tr class="det"><td colspan="6"><div class="chips">${
-      Object.keys(s.scores).sort().map(id => `<div class="chip${counted.has(id)?'':' out'}"><b>${s.scores[id].toFixed(2)}%</b>${esc(fmtDate(mById[id].date))}${counted.has(id)?'':' · not counted'}</div>`).join('')
-    }</div>${s.member ? `<p class="note" style="margin:10px 0 0">USPSA ${esc(s.member)}</p>` : ''}</td></tr>` : '';
-    return `<tr class="row${s.rank<=3?' top':''}" tabindex="0" data-k="${esc(key)}" aria-expanded="${open===key}"><td class="rk">${s.rank}</td><td class="nm">${esc(s.name)}${s.class ? `<span class="cls sm"> · ${esc(s.class)}</span>` : ''}</td><td class="hide-sm">${esc(s.class)}</td><td class="n pts">${s.points.toFixed(1)}</td><td class="n">${s.matches}</td><td class="n">${s.avg.toFixed(1)}</td></tr>${det}`;
+      Object.keys(s.scores).sort().map(id => `<div class="chip${counted.has(id)?'':' out'}"><b>${s.scores[id].toFixed(2)}%</b>${esc(fmtDate(mById[id].date))}${sub(id)}</div>`).join('')
+    }</div>${MODE === 'alt' && !s.ok ? `<p class="note" style="margin:10px 0 0">${MIN - s.matches} more match${MIN - s.matches > 1 ? 'es' : ''} in ${esc(d.division)} to be ranked.</p>` : ''}${s.member ? `<p class="note" style="margin:10px 0 0">USPSA ${esc(s.member)}</p>` : ''}</td></tr>` : '';
+    const cols = MODE === 'alt'
+      ? `<td class="n pts">${s.mean.toFixed(1)}</td><td class="n">${s.matches}</td><td class="n">${s.top10}</td>`
+      : `<td class="n pts">${s.points.toFixed(1)}</td><td class="n">${s.matches}</td><td class="n">${s.avg.toFixed(1)}</td>`;
+    return `<tr class="row${s.ok && s.rank<=3?' top':''}${s.ok?'':' out'}" tabindex="0" data-k="${esc(key)}" aria-expanded="${open===key}"><td class="rk">${s.rank}</td><td class="nm">${esc(s.name)}${s.class ? `<span class="cls sm"> · ${esc(s.class)}</span>` : ''}</td><td class="hide-sm">${esc(s.class)}</td>${cols}</tr>${det}`;
   }).join('');
 }
 function toggle(tr) { const k = tr.dataset.k; open = open === k ? null : k; render(); const el = document.querySelector(`tr[data-k="${CSS.escape(k)}"]`); el && el.focus(); }
@@ -185,6 +228,7 @@ function route() {
   const h = location.hash.slice(1);
   const d = DATA.divisions.find(x => slug(x.division) === h) || DATA.divisions[0];
   if (d) { if (cur !== d.division) open = null; cur = d.division; render(); }
+  const bk = $('#back'); if (bk && d) bk.href = './#' + slug(d.division);
 }
 addEventListener('hashchange', route);
 route();

@@ -202,4 +202,6 @@ if __name__ == "__main__":
     (root / "data.json").write_text(json.dumps(data, indent=1))
     print(f'{len(data["matches"])} matches, {len(data["divisions"])} divisions', file=sys.stderr)
     html = (root / "template.html").read_text().replace("/*DATA*/null", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
-    (root / "index.html").write_text(html)
+    (root / "index.html").write_text(html.replace("/*MODE*/'points'", "'points'"))
+    # trial view ranked by average match % (see alt.html)
+    (root / "alt.html").write_text(html.replace("/*MODE*/'points'", "'alt'"))
