@@ -43,7 +43,10 @@ tbody tr.row{cursor:pointer}
 tbody tr.row:hover{background:var(--tint)}
 tbody tr.top td.rk,tbody tr.top td.pts{color:var(--red)}
 td.pts{font-weight:700}
-tr.det td{background:var(--tint);white-space:normal;padding:12px}
+tr.det td{background:var(--tint);white-space:normal;padding:0}
+.reveal{overflow:hidden}
+.reveal-in{padding:12px}
+tbody tr.row[aria-expanded=true]{background:var(--tint)}
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
 .chip{border:1px solid var(--rule);background:var(--panel);border-radius:4px;padding:6px 10px;font-size:14px}
 .chip b{display:block;font-size:17px}
@@ -83,7 +86,7 @@ tbody tr.row.out td.pts{font-weight:500}
  th:first-child,td:first-child{padding-left:10px}
  th:last-child,td:last-child{padding-right:10px}
  td.rk{width:2.2em}
- tr.det td{padding:10px}
+ .reveal-in{padding:10px}
  .chip{padding:6px 8px;font-size:13px}
  .chip b{font-size:16px}
  .mlist li{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
@@ -161,6 +164,10 @@ const shortName = n => n.replace(/\(.*?\)/g,'').replace(/^BRRC\s+/i,'').replace(
 const mById = Object.fromEntries(DATA.matches.map(m => [m.id, m]));
 const year = DATA.matches.length ? DATA.matches[DATA.matches.length-1].date.slice(0,4) : '';
 let cur = null, open = null;
+const dets = new Map();
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const EASE = 'cubic-bezier(.2,.8,.2,1)';
+const detRow = inner => `<tr class="det"><td colspan="6"><div class="reveal"><div class="reveal-in">${inner}</div></div></td></tr>`;
 
 $('#title').textContent = `Bedford Boys ${year} Season Standings`;
 document.querySelectorAll('.bn').forEach(e => e.textContent = DATA.bestN);
@@ -208,21 +215,47 @@ function render() {
   }
   const rows = all.filter(s => !q || s.name.toLowerCase().includes(q));
   if (!rows.length) { $('#rows').innerHTML = `<tr><td colspan="6" class="empty">No shooter matching “${esc(q)}” in ${esc(d.division)}.</td></tr>`; return; }
+  dets.clear();
   $('#rows').innerHTML = rows.map(s => {
     const key = d.division + '|' + s.name;
     const ids = Object.keys(s.scores).sort((a,b) => s.scores[b]-s.scores[a]);
     const counted = new Set(MODE === 'alt' ? ids : ids.slice(0, DATA.bestN));
     const sub = id => MODE === 'alt' ? ` · ${ord(s.places[id][0])} of ${s.places[id][1]}` : counted.has(id) ? '' : ' · not counted';
-    const det = open === key ? `<tr class="det"><td colspan="6"><div class="chips">${
+    const inner = `<div class="chips">${
       Object.keys(s.scores).sort().map(id => `<div class="chip${counted.has(id)?'':' out'}"><b>${s.scores[id].toFixed(2)}%</b>${esc(fmtDate(mById[id].date))}${sub(id)}</div>`).join('')
-    }</div>${MODE === 'alt' && !s.ok ? `<p class="note" style="margin:10px 0 0">${MIN - s.matches} more match${MIN - s.matches > 1 ? 'es' : ''} in ${esc(d.division)} to be ranked.</p>` : ''}${s.member ? `<p class="note" style="margin:10px 0 0">USPSA ${esc(s.member)}</p>` : ''}</td></tr>` : '';
+    }</div>${MODE === 'alt' && !s.ok ? `<p class="note" style="margin:10px 0 0">${MIN - s.matches} more match${MIN - s.matches > 1 ? 'es' : ''} in ${esc(d.division)} to be ranked.</p>` : ''}${s.member ? `<p class="note" style="margin:10px 0 0">USPSA ${esc(s.member)}</p>` : ''}`;
+    dets.set(key, inner);
+    const det = open === key ? detRow(inner) : '';
     const cols = MODE === 'alt'
       ? `<td class="n pts">${s.mean.toFixed(1)}</td><td class="n">${s.matches}</td><td class="n">${s.top10}</td>`
       : `<td class="n pts">${s.points.toFixed(1)}</td><td class="n">${s.matches}</td><td class="n">${s.avg.toFixed(1)}</td>`;
     return `<tr class="row${s.ok && s.rank<=3?' top':''}${s.ok?'':' out'}" tabindex="0" data-k="${esc(key)}" aria-expanded="${open===key}"><td class="rk">${s.rank}</td><td class="nm">${esc(s.name)}${s.class ? `<span class="cls sm"> · ${esc(s.class)}</span>` : ''}</td><td class="hide-sm">${esc(s.class)}</td>${cols}</tr>${det}`;
   }).join('');
 }
-function toggle(tr) { const k = tr.dataset.k; open = open === k ? null : k; render(); const el = document.querySelector(`tr[data-k="${CSS.escape(k)}"]`); el && el.focus(); }
+function collapse(row) {
+  row.classList.add('closing');
+  const tr = row.previousElementSibling; if (tr) tr.setAttribute('aria-expanded', 'false');
+  const box = row.querySelector('.reveal');
+  if (still.matches) { row.remove(); return; }
+  box.animate([{height: box.offsetHeight + 'px', opacity: 1}, {height: '0px', opacity: 0}], {duration: 220, easing: EASE}).onfinish = () => row.remove();
+}
+function expand(row) {
+  if (still.matches) return;
+  const box = row.querySelector('.reveal');
+  box.animate([{height: '0px'}, {height: box.offsetHeight + 'px'}], {duration: 300, easing: EASE});
+  row.querySelectorAll('.chip, .note').forEach((c, i) =>
+    c.animate([{opacity: 0, transform: 'translateY(-6px)'}, {opacity: 1, transform: 'none'}], {duration: 260, delay: 40 + Math.min(i, 12) * 30, easing: EASE, fill: 'backwards'}));
+}
+function toggle(tr) {
+  const k = tr.dataset.k;
+  const old = document.querySelector('#rows tr.det:not(.closing)');
+  if (old) collapse(old);
+  if (open === k) { open = null; return; }
+  open = k;
+  tr.setAttribute('aria-expanded', 'true');
+  tr.insertAdjacentHTML('afterend', detRow(dets.get(k)));
+  expand(tr.nextElementSibling);
+}
 $('#rows').addEventListener('click', e => { const tr = e.target.closest('tr.row'); if (tr) toggle(tr); });
 $('#rows').addEventListener('keydown', e => { const tr = e.target.closest('tr.row'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(tr); } });
 $('#q').addEventListener('input', render);
