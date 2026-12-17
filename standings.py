@@ -18,7 +18,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # find uspsa_core under python3 -I too
-from uspsa_core import clean_member, member_key, parse_report, title  # noqa: E402,F401
+from uspsa_core import clean_member, member_key, parse_report, strip_nickname, title  # noqa: E402,F401
 
 COUNT_SHARE = 10 / 12   # like Rowan's best 10 of 12: about 5 of every 6 matches count
 
@@ -100,7 +100,7 @@ def build(paths):
     for meta, rows in matches.values():
         for r in rows:
             if r["member"]:
-                names_to_key[r["name"].lower()] = member_key(r["member"])
+                names_to_key[strip_nickname(r["name"]).lower()] = member_key(r["member"])
 
     BEST_N = best_n(len(matches))
     divs = defaultdict(lambda: defaultdict(lambda: {"scores": {}}))
@@ -111,12 +111,16 @@ def build(paths):
             top[r["division"]] = max(top[r["division"]], r["points"])
         counts = defaultdict(int)
         for r in rows:
-            key = member_key(r["member"]) or names_to_key.get(r["name"].lower()) or "n:" + r["name"].lower()
+            plain = strip_nickname(r["name"]).lower()   # a nickname in quotes doesn't make a new person
+            key = member_key(r["member"]) or names_to_key.get(plain) or "n:" + plain
             pct = 100 * r["points"] / top[r["division"]] if top[r["division"]] else 0
             s = divs[r["division"]][key]
             # a re-entry in the same division keeps the better score
             s["scores"][meta["id"]] = round(max(pct, s["scores"].get(meta["id"], 0)), 2)
-            s.update(name=r["name"], member=r["member"] or s.get("member", ""), cls=r["class"])
+            name = r["name"]
+            if s.get("name") and s["name"] != name and strip_nickname(s["name"]) == strip_nickname(name):
+                name = strip_nickname(name)   # several nicknames: show the plain name
+            s.update(name=name, member=r["member"] or s.get("member", ""), cls=r["class"])
             counts[r["division"]] += 1
         stage_list = []
         for st in meta.get("stages", []):

@@ -44,3 +44,11 @@ class Person:
         if self.member and self.member in (entry.get("USPSA") or ""):
             return True
         return bool(self.last_name) and self.last_name in (entry.get("LastName") or "").lower()
+
+
+_NICK = re.compile(r'\s*["\u201c\u201d][^"\u201c\u201d]*["\u201c\u201d]\s*')
+
+
+def strip_nickname(name):
+    """The name without a quoted nickname: 'George "SNIPER" Bullock' -> 'George Bullock'."""
+    return re.sub(r"\s+", " ", _NICK.sub(" ", name)).strip()
