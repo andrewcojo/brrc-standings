@@ -60,7 +60,9 @@ tbody tr.row[aria-expanded=true]{background:var(--tint)}
 .tag{font-size:13px;color:var(--red)}
 h3{font-size:22px;margin:0 0 12px}
 footer{color:var(--mute);font-size:14px}
-:root:not([data-mode=alt]) .alt,:root[data-mode=alt] .pts-only{display:none}
+:root:not([data-mode=alt]) .alt,:root[data-mode=alt] .pts-only,:root[data-final=true] .if-running,:root:not([data-final=true]) .if-final{display:none}
+.need{font-size:12px;font-weight:500;color:var(--red);white-space:nowrap;margin-left:6px}
+.years a,.years b{margin-right:10px}
 header a{color:inherit}
 .view{margin:10px 0 0;font-size:14px;opacity:.85}
 tbody tr.row.out td{color:var(--mute)}
@@ -81,6 +83,7 @@ tbody tr.row.out td.pts{font-weight:500}
  .hide-sm{display:none}
  .lg{display:none}.sm{display:inline}
  .cls{color:var(--mute);font-weight:400;font-size:13px;white-space:nowrap}
+ .need{display:block;margin:2px 0 0;line-height:1.2}
  th,td{padding:10px 6px;font-size:15px}
  th{font-size:12px}
  th:first-child,td:first-child{padding-left:10px}
@@ -102,6 +105,7 @@ tbody tr.row.out td.pts{font-weight:500}
    <h1 id="title">Bedford Boys Season Standings</h1>
    <p id="sub">USPSA monthly matches at Bedford Rifle and Revolver Club, ranked within each division.</p>
    <p class="view alt">Ranked by average match %. <a class="other" href="points.html">See the best-<span class="bn"></span> points standings</a></p>
+   <p class="view years" id="years" hidden></p>
    <p class="view pts-only">Backup view, ranked by best-<span class="bn"></span> points. <a class="other" href="./">Back to the main standings</a></p>
   </div>
   <div class="lead" id="lead"></div>
@@ -137,7 +141,7 @@ tbody tr.row.out td.pts{font-weight:500}
    <div class="alt">
    <h3>How this view works</h3>
    <p>Every match, each shooter gets their percent of the division winner: the winner scores 100, someone at 85% of the winner's points scores 85.</p>
-   <p>Your <i>Average %</i> is the plain average of every match you shot in that division this season. You need at least <b class="mn"></b> matches in a division to be ranked; shooters with fewer are listed below, greyed out.</p>
+   <p>Your <i>Average %</i> is the plain average of every match you shot in that division this season. <span class="if-final">You need at least <b class="mn"></b> matches in a division to be ranked; shooters with fewer are listed below, greyed out.</span><span class="if-running">This is a running leaderboard: until the season's December match, everyone is ranked, and anyone with fewer than <b class="mn"></b> matches in a division is marked with how many more they need. Once December is in, the standings are final and only shooters with <b class="mn"></b> or more matches are ranked.</span></p>
    <p><i>Top 10s</i> counts the matches where you finished in your division's top 10. In a division with 10 or fewer shooters at a match, everyone who shot it gets one.</p>
    <p class="note">If you shot the same division twice at one match, your better run counts. A DQ scores 0 and counts toward your average.</p>
    </div>
@@ -162,7 +166,14 @@ const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''
 const fmtDate = d => { const [y,m,dd] = d.split('-').map(Number); return new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); };
 const shortName = n => n.replace(/\(.*?\)/g,'').replace(/^BRRC\s+/i,'').replace(/\s+/g,' ').trim();
 const mById = Object.fromEntries(DATA.matches.map(m => [m.id, m]));
-const year = DATA.matches.length ? DATA.matches[DATA.matches.length-1].date.slice(0,4) : '';
+const year = DATA.year || (DATA.matches.length ? DATA.matches[DATA.matches.length-1].date.slice(0,4) : '');
+const FINAL = DATA.final !== false;
+document.documentElement.dataset.final = FINAL;
+if ((DATA.years || []).length > 1) {
+  const latest = DATA.years[DATA.years.length - 1];
+  $('#years').innerHTML = 'Seasons: ' + DATA.years.slice().reverse().map(y => y === year ? `<b>${y}</b>` : `<a href="${y === latest ? (DATA.base || './') : (DATA.base || '') + y + '/'}">${y}</a>`).join('');
+  $('#years').hidden = false;
+}
 let cur = null, open = null;
 const dets = new Map();
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -177,7 +188,7 @@ if (MODE === 'alt') {
   $('#head').innerHTML = '<tr><th>#</th><th>Name</th><th class="hide-sm">Class</th><th class="n"><span class="lg">Average %</span><span class="sm" aria-hidden="true">Avg %</span></th><th class="n"><span class="lg">Matches</span><span class="sm" aria-hidden="true">Mtch</span></th><th class="n"><span class="lg">Top 10s</span><span class="sm" aria-hidden="true">Top 10</span></th></tr>';
 }
 const last = DATA.matches[DATA.matches.length-1];
-$('#lead').innerHTML = last ? `<small>Updated through</small><b>${esc(fmtDate(last.date))}</b><small>${DATA.matches.length} match${DATA.matches.length>1?'es':''} · ${MODE === 'alt' ? `average % · ${MIN}+ matches to rank` : DATA.matches.length>DATA.bestN?`best ${DATA.bestN} count`:'every match counts'}</small>` : '<b>No matches yet</b>';
+$('#lead').innerHTML = last ? `<small>${FINAL ? 'Final standings' : 'Running leaderboard'} · through</small><b>${esc(fmtDate(last.date))}</b><small>${DATA.matches.length} match${DATA.matches.length>1?'es':''} · ${MODE === 'alt' ? FINAL ? `average % · ${MIN}+ matches to rank` : `average % · ${MIN}+ matches to qualify` : DATA.matches.length>DATA.bestN?`best ${DATA.bestN} count`:'every match counts'}</small>` : '<b>No matches yet</b>';
 
 $('#divs').innerHTML = DATA.divisions.map(d =>
   `<button type="button" id="d-${slug(d.division)}" data-d="${esc(d.division)}" aria-pressed="false">${esc(d.division)}<span>${d.standings.length}</span></button>`).join('');
@@ -205,13 +216,13 @@ function render() {
       return {...s, mean: vals.reduce((a, b) => a + b, 0) / vals.length,
               top10: ids.filter(id => place(id, s.scores[id]) <= 10).length,
               places: Object.fromEntries(ids.map(id => [id, [place(id, s.scores[id]), field[id].length]])),
-              ok: s.matches >= MIN};
-    }).sort((a, b) => (b.ok - a.ok) || (b.mean - a.mean) || (b.top10 - a.top10) || a.name.localeCompare(b.name));
+              ok: s.matches >= MIN, ranked: !FINAL || s.matches >= MIN};
+    }).sort((a, b) => (b.ranked - a.ranked) || (b.mean - a.mean) || (b.top10 - a.top10) || a.name.localeCompare(b.name));
     let rank = 0, prev = null;
-    all.forEach((s, i) => { if (!s.ok) { s.rank = '–'; return; } const k = s.mean.toFixed(1); if (k !== prev) rank = i + 1; prev = k; s.rank = rank; });
+    all.forEach((s, i) => { if (!s.ranked) { s.rank = '–'; return; } const k = s.mean.toFixed(1); if (k !== prev) rank = i + 1; prev = k; s.rank = rank; });
   } else {
     let rank = 0, prev = null;
-    all = d.standings.map((s, i) => { if (s.points !== prev) rank = i + 1; prev = s.points; return {...s, rank, ok: true}; });
+    all = d.standings.map((s, i) => { if (s.points !== prev) rank = i + 1; prev = s.points; return {...s, rank, ok: true, ranked: true}; });
   }
   const rows = all.filter(s => !q || s.name.toLowerCase().includes(q));
   if (!rows.length) { $('#rows').innerHTML = `<tr><td colspan="6" class="empty">No shooter matching “${esc(q)}” in ${esc(d.division)}.</td></tr>`; return; }
@@ -223,13 +234,13 @@ function render() {
     const sub = id => MODE === 'alt' ? ` · ${ord(s.places[id][0])} of ${s.places[id][1]}` : counted.has(id) ? '' : ' · not counted';
     const inner = `<div class="chips">${
       Object.keys(s.scores).sort().map(id => `<div class="chip${counted.has(id)?'':' out'}"><b>${s.scores[id].toFixed(2)}%</b>${esc(fmtDate(mById[id].date))}${sub(id)}</div>`).join('')
-    }</div>${MODE === 'alt' && !s.ok ? `<p class="note" style="margin:10px 0 0">${MIN - s.matches} more match${MIN - s.matches > 1 ? 'es' : ''} in ${esc(d.division)} to be ranked.</p>` : ''}${s.member ? `<p class="note" style="margin:10px 0 0">USPSA ${esc(s.member)}</p>` : ''}`;
+    }</div>${MODE === 'alt' && !s.ok ? `<p class="note" style="margin:10px 0 0">${MIN - s.matches} more match${MIN - s.matches > 1 ? 'es' : ''} in ${esc(d.division)} to ${FINAL ? 'be ranked' : 'qualify for the final standings'}.</p>` : ''}${s.member ? `<p class="note" style="margin:10px 0 0">USPSA ${esc(s.member)}</p>` : ''}`;
     dets.set(key, inner);
     const det = open === key ? detRow(inner) : '';
     const cols = MODE === 'alt'
       ? `<td class="n pts">${s.mean.toFixed(1)}</td><td class="n">${s.matches}</td><td class="n">${s.top10}</td>`
       : `<td class="n pts">${s.points.toFixed(1)}</td><td class="n">${s.matches}</td><td class="n">${s.avg.toFixed(1)}</td>`;
-    return `<tr class="row${s.ok && s.rank<=3?' top':''}${s.ok?'':' out'}" tabindex="0" data-k="${esc(key)}" aria-expanded="${open===key}"><td class="rk">${s.rank}</td><td class="nm">${esc(s.name)}${s.class ? `<span class="cls sm"> · ${esc(s.class)}</span>` : ''}</td><td class="hide-sm">${esc(s.class)}</td>${cols}</tr>${det}`;
+    return `<tr class="row${s.ranked && s.rank<=3?' top':''}${s.ranked?'':' out'}" tabindex="0" data-k="${esc(key)}" aria-expanded="${open===key}"><td class="rk">${s.rank}</td><td class="nm">${esc(s.name)}${s.class ? `<span class="cls sm"> · ${esc(s.class)}</span>` : ''}${MODE === 'alt' && s.ranked && !s.ok ? `<span class="need">needs ${MIN - s.matches} more</span>` : ''}</td><td class="hide-sm">${esc(s.class)}</td>${cols}</tr>${det}`;
   }).join('');
 }
 function collapse(row) {

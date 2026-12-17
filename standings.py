@@ -2,7 +2,7 @@
 """Bedford Boys season standings.
 
 Reads match results (PractiScore "Web Report" .txt files, or a results page
-saved as PDF) from matches/ and writes data.json with per-division season
+saved as PDF) from matches/YYYY/ and writes data.json with per-division season
 standings using the Rowan-style formula:
 
   match score  = shooter's percent of the division winner in that match
@@ -195,13 +195,34 @@ def build(paths):
     return {"bestN": BEST_N, "matches": match_list, "divisions": out}
 
 
+def write_site(folder, data, template, base):
+    """index.html (average % view) and points.html (best-N points backup) for one season."""
+    folder.mkdir(exist_ok=True)
+    (folder / "data.json").write_text(json.dumps(data, indent=1))
+    page = dict(data, base=base)
+    html = template.replace("/*DATA*/null", json.dumps(page, separators=(",", ":")).replace("</", "<\\/"))
+    (folder / "index.html").write_text(html.replace("/*MODE*/'points'", "'alt'"))
+    (folder / "points.html").write_text(html.replace("/*MODE*/'points'", "'points'"))
+
+
 if __name__ == "__main__":
+    # one season per folder: matches/2026/, matches/2027/, ...
     root = Path(__file__).parent
-    files = [p for p in (root / "matches").iterdir() if p.suffix.lower() in (".txt", ".pdf")]
-    data = build(files)
-    (root / "data.json").write_text(json.dumps(data, indent=1))
-    print(f'{len(data["matches"])} matches, {len(data["divisions"])} divisions', file=sys.stderr)
-    html = (root / "template.html").read_text().replace("/*DATA*/null", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
-    # main page: ranked by average match %; points.html keeps the best-N points table as a backup
-    (root / "index.html").write_text(html.replace("/*MODE*/'points'", "'alt'"))
-    (root / "points.html").write_text(html.replace("/*MODE*/'points'", "'points'"))
+    loose = [p.name for p in (root / "matches").iterdir() if p.is_file() and p.suffix.lower() in (".txt", ".pdf")]
+    if loose:
+        sys.exit(f"Move these into a year folder (matches/YYYY/): {', '.join(loose)}")
+    years = sorted(p.name for p in (root / "matches").iterdir() if p.is_dir() and re.fullmatch(r"\d{4}", p.name))
+    template = (root / "template.html").read_text()
+    for year in years:
+        files = [p for p in (root / "matches" / year).iterdir() if p.suffix.lower() in (".txt", ".pdf")]
+        data = build(files)
+        for m in data["matches"]:
+            if not m["date"].startswith(year):
+                print(f'warning: {m["name"]} ({m["date"]}) is filed under matches/{year}/', file=sys.stderr)
+        # running leaderboard until the season's December match is in; past seasons are final regardless
+        final = year != years[-1] or any(m["date"][5:7] == "12" for m in data["matches"])
+        data.update(year=year, years=years, final=final)
+        print(f'{year}: {len(data["matches"])} matches, {len(data["divisions"])} divisions, {"final" if final else "running"}', file=sys.stderr)
+        write_site(root / year, data, template, "../")
+        if year == years[-1]:
+            write_site(root, data, template, "")   # the home page shows the latest season

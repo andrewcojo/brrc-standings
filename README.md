@@ -10,8 +10,8 @@ Year-long USPSA standings for Bedford Boys Practical Shooters (BRRC, club VA46),
 - A DQ scores 0 for that match. If you re-enter the same division, the better run counts. If you signed up but never shot a stage, that match isn't counted for you.
 
 ## Adding a match
-1. On the match's PractiScore results page, click **Web Report**, enter club code `VA46`, and save the text as `matches/YYYY-MM Month.txt`.
-2. Run `python3 standings.py`. This rebuilds `data.json` and `index.html`.
+1. On the match's PractiScore results page, click **Web Report**, enter club code `VA46`, and save the text as `matches/YYYY/YYYY-MM Month.txt` (one folder per season).
+2. Run `python3 standings.py`. This rebuilds every season's pages; the home page shows the latest season.
 3. Commit and push. The site updates within a minute or two.
 
 If the same person is entered under two spellings, add them to `ALIASES` in `standings.py`.
