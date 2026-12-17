@@ -52,6 +52,7 @@ def clean_member(mem):
 
 def parse_report(text):
     info, comps, stages, scores = {}, {}, {}, []
+    fixed = set()   # Fixed Time stages: points shot count as-is, not scaled by hit factor
     d_hdr = h_hdr = None
     for line in text.splitlines():
         line = line.rstrip("\r")
@@ -68,6 +69,8 @@ def parse_report(text):
         elif line.startswith("G "):
             f = line[2:].split(",")
             stages[f[0]] = float(f[3] or 0)
+            if len(f) > 7 and f[7].strip().lower() == "fixed":
+                fixed.add(f[0])
         elif line.startswith("I "):
             scores.append(dict(zip(h_hdr, line[2:].split(","))))
 
@@ -79,7 +82,8 @@ def parse_report(text):
         c = comps.get(s["Comp"])
         if not c:
             continue
-        v = 0.0 if s.get("DQ") == "Yes" or c.get("DQPistol") == "Yes" else float(s.get("Hit Factor") or 0)
+        score = s.get("Total Points") if s["Stage"] in fixed else s.get("Hit Factor")
+        v = 0.0 if s.get("DQ") == "Yes" or c.get("DQPistol") == "Yes" else float(score or 0)
         hf[(s["Comp"], s["Stage"])] = v
     best = defaultdict(float)
     for (cid, st), v in hf.items():
@@ -88,7 +92,9 @@ def parse_report(text):
     pts = defaultdict(float)
     for (cid, st), v in hf.items():
         b = best[(comps[cid]["Division"], st)]
-        if b > 0:
+        if st in fixed:
+            pts[cid] += v
+        elif b > 0:
             pts[cid] += stages.get(st, 0) * v / b
 
     results = []
