@@ -1,0 +1,7 @@
+{
+ "title": "Bedford Boys",
+ "subtitle": "USPSA monthly matches at Bedford Rifle and Revolver Club, ranked within each division.",
+ "prefix": "^BRRC\\s+",
+ "aliases": {"leo v": "Leo Vandoros"},
+ "member_fixes": {}
+}

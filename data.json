@@ -14,7 +14,195 @@
     "Open": 5,
     "PCC": 3,
     "Production": 1
-   }
+   },
+   "stages": [
+    {
+     "n": "1",
+     "name": "Stage 1 Iron Rain",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Andrew Cojocarescu",
+       5.713
+      ],
+      "Limited": [
+       "Paul Deel",
+       4.5543
+      ],
+      "Limited Optics": [
+       "Matthew Simpson",
+       5.6345
+      ],
+      "Open": [
+       "Jordan Parker",
+       5.7561
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       5.4734
+      ],
+      "Production": [
+       "Alan Tan",
+       3.1081
+      ]
+     }
+    },
+    {
+     "n": "2",
+     "name": "They All Count",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Isaiah Barr",
+       9.2961
+      ],
+      "Limited": [
+       "Paul Deel",
+       7.8562
+      ],
+      "Limited Optics": [
+       "DeShawn \"Money D\" Johnson",
+       7.7263
+      ],
+      "Open": [
+       "Jordan Parker",
+       10.7667
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       9.4082
+      ],
+      "Production": [
+       "Alan Tan",
+       4.9679
+      ]
+     }
+    },
+    {
+     "n": "3",
+     "name": "Stage 3 Gotta Move",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Andrew Cojocarescu",
+       7.7892
+      ],
+      "Limited": [
+       "Paul Deel",
+       6.2784
+      ],
+      "Limited Optics": [
+       "John Farrington",
+       8.1281
+      ],
+      "Open": [
+       "Jordan Parker",
+       9.6681
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       9.3333
+      ],
+      "Production": [
+       "Alan Tan",
+       5.5416
+      ]
+     }
+    },
+    {
+     "n": "4",
+     "name": "Stage 4 Work Around It",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Benjamin Chapman",
+       7.822
+      ],
+      "Limited": [
+       "Paul Deel",
+       6.3963
+      ],
+      "Limited Optics": [
+       "Matthew Simpson",
+       6.2374
+      ],
+      "Open": [
+       "Jordan Parker",
+       8.2407
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       7.5159
+      ],
+      "Production": [
+       "Alan Tan",
+       3.6988
+      ]
+     }
+    },
+    {
+     "n": "5",
+     "name": "Stage 5 Quick Draw Bragging Rights",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Isaiah Barr",
+       5.0
+      ],
+      "Limited": [
+       "Paul Deel",
+       3.3113
+      ],
+      "Limited Optics": [
+       "John Farrington",
+       4.2735
+      ],
+      "Open": [
+       "Jordan Parker",
+       4.3478
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       16.129
+      ],
+      "Production": [
+       "Alan Tan",
+       1.3699
+      ]
+     }
+    },
+    {
+     "n": "6",
+     "name": "Stage 6 Cheat Code Up Up Down Down Left Right Left Right B A Start",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Isaiah Barr",
+       8.1283
+      ],
+      "Limited": [
+       "Luke L",
+       5.7199
+      ],
+      "Limited Optics": [
+       "Matthew Simpson",
+       6.3736
+      ],
+      "Open": [
+       "Jordan Parker",
+       7.4972
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       9.0637
+      ],
+      "Production": [
+       "Alan Tan",
+       2.4361
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "2026-04-12-brrc-uspsa-defensive-pistol-match-april-2026-bedford-boys-practical-shooters",
@@ -29,7 +217,191 @@
     "Open": 4,
     "PCC": 2,
     "Production": 2
-   }
+   },
+   "stages": [
+    {
+     "n": "1",
+     "name": "Stage 1 Triangulation",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Ryan Esquirell",
+       5.045
+      ],
+      "Limited": [
+       "Bill Meegan",
+       3.2881
+      ],
+      "Limited Optics": [
+       "Michael DeLong",
+       2.9533
+      ],
+      "Open": [
+       "Mike Stanley",
+       3.3561
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       5.6566
+      ],
+      "Production": [
+       "Alan Tan",
+       3.367
+      ]
+     }
+    },
+    {
+     "n": "2",
+     "name": "Let Him Cook",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Daniel Parish",
+       8.0537
+      ],
+      "Limited": [
+       "Garret Kinsley",
+       5.9242
+      ],
+      "Limited Optics": [
+       "Jacob Vinson",
+       5.5893
+      ],
+      "Open": [
+       "Larry Hall",
+       5.5069
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       8.0
+      ],
+      "Production": [
+       "Alan Tan",
+       5.0605
+      ]
+     }
+    },
+    {
+     "n": "3",
+     "name": "Stage 3 Shenanagins",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Ryan Esquirell",
+       5.4014
+      ],
+      "Limited": [
+       "Garret Kinsley",
+       4.0771
+      ],
+      "Limited Optics": [
+       "Charles Minix",
+       3.6162
+      ],
+      "Open": [
+       "Larry Hall",
+       3.871
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       5.7959
+      ],
+      "Production": [
+       "Alan Tan",
+       3.6622
+      ]
+     }
+    },
+    {
+     "n": "4",
+     "name": "Stage 4 In A Round About Way",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "John Farrington",
+       5.1732
+      ],
+      "Limited": [
+       "Garret Kinsley",
+       3.5714
+      ],
+      "Limited Optics": [
+       "Jacob Vinson",
+       3.5379
+      ],
+      "Open": [
+       "Larry Hall",
+       3.9276
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       6.3792
+      ],
+      "Production": [
+       "Alan Tan",
+       3.1102
+      ]
+     }
+    },
+    {
+     "n": "5",
+     "name": "Stage 5 Dickens Drill Bragging Rights",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Daniel Parish",
+       5.1522
+      ],
+      "Limited": [
+       "Garret Kinsley",
+       0.6704
+      ],
+      "Limited Optics": [
+       "Charles Minix",
+       2.9548
+      ],
+      "Open": [
+       "Larry Hall",
+       3.8943
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       3.1955
+      ]
+     }
+    },
+    {
+     "n": "6",
+     "name": "Stage 6 Bystanders and Body Armor",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Daniel Parish",
+       5.2743
+      ],
+      "Limited": [
+       "Garret Kinsley",
+       3.3577
+      ],
+      "Limited Optics": [
+       "Jacob Vinson",
+       3.4996
+      ],
+      "Open": [
+       "Mike Stanley",
+       3.4728
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       5.1583
+      ],
+      "Production": [
+       "Alan Tan",
+       1.7241
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "2026-05-30-brrc-uspsa-defensive-pistol-match-may-2026-bedford-boys-practical-shooters",
@@ -45,7 +417,215 @@
     "PCC": 2,
     "Production": 4,
     "Single Stack": 1
-   }
+   },
+   "stages": [
+    {
+     "n": "1",
+     "name": "Down The Middle",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Ryan Esquirell",
+       11.5607
+      ],
+      "Limited": [
+       "Bill Meegan",
+       2.1552
+      ],
+      "Limited Optics": [
+       "Gregory King",
+       8.6022
+      ],
+      "Open": [
+       "Cameron Stone",
+       5.6948
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       13.6519
+      ],
+      "Production": [
+       "Fred Sloan",
+       3.4014
+      ]
+     }
+    },
+    {
+     "n": "2",
+     "name": "Stage 2: Walk Or Run",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Brent Lorton",
+       8.0402
+      ],
+      "Limited": [
+       "Bill Meegan",
+       6.3246
+      ],
+      "Limited Optics": [
+       "Matthew Simpson",
+       7.7039
+      ],
+      "Open": [
+       "Cameron Stone",
+       7.3587
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       8.9132
+      ],
+      "Production": [
+       "Ivan Caldwell",
+       5.251
+      ],
+      "Single Stack": [
+       "Kevin Carroll",
+       4.1916
+      ]
+     }
+    },
+    {
+     "n": "3",
+     "name": "Stage 3: All Around Town",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Jesse Jones",
+       6.4739
+      ],
+      "Limited": [
+       "Bill Meegan",
+       2.473
+      ],
+      "Limited Optics": [
+       "Matthew Simpson",
+       6.3943
+      ],
+      "Open": [
+       "Cameron Stone",
+       5.7037
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       6.8768
+      ],
+      "Production": [
+       "Ivan Caldwell",
+       2.5884
+      ],
+      "Single Stack": [
+       "Kevin Carroll",
+       3.8634
+      ]
+     }
+    },
+    {
+     "n": "4",
+     "name": "Stage 4: Field Course of Dreams",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Andrew Cojocarescu",
+       5.7274
+      ],
+      "Limited": [
+       "Bill Meegan",
+       4.2732
+      ],
+      "Limited Optics": [
+       "Matthew Simpson",
+       5.8298
+      ],
+      "Open": [
+       "Cameron Stone",
+       4.1068
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       5.9406
+      ],
+      "Production": [
+       "Ivan Caldwell",
+       2.6715
+      ],
+      "Single Stack": [
+       "Kevin Carroll",
+       3.3578
+      ]
+     }
+    },
+    {
+     "n": "5",
+     "name": "We Lost Hero or Zero",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Konrad Kaufman",
+       8.7786
+      ],
+      "Limited": [
+       "Bill Meegan",
+       6.0606
+      ],
+      "Limited Optics": [
+       "Josh Morris",
+       7.2727
+      ],
+      "Open": [
+       "Cameron Stone",
+       6.9204
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       10.596
+      ],
+      "Production": [
+       "Hunter Aaron",
+       5.9829
+      ],
+      "Single Stack": [
+       "Kevin Carroll",
+       7.4554
+      ]
+     }
+    },
+    {
+     "n": "6",
+     "name": "Riverdale Standards",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Brent Lorton",
+       5.8229
+      ],
+      "Limited": [
+       "Bill Meegan",
+       3.4737
+      ],
+      "Limited Optics": [
+       "Paul Deel",
+       5.3549
+      ],
+      "Open": [
+       "Cameron Stone",
+       4.6286
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       7.7607
+      ],
+      "Production": [
+       "Ivan Caldwell",
+       3.9056
+      ],
+      "Single Stack": [
+       "Kevin Carroll",
+       4.0646
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "2026-06-14-brrc-uspsa-defensive-pistol-classifier-match-june-2026-bedford-boys-practical-shooters",
@@ -61,7 +641,289 @@
     "Open": 1,
     "PCC": 4,
     "Production": 1
-   }
+   },
+   "stages": [
+    {
+     "n": "1",
+     "name": "On The Move",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Jesse Jones",
+       9.3872
+      ],
+      "Limited": [
+       "Shawn Ferris",
+       1.7724
+      ],
+      "Limited 10": [
+       "DeShawn Johnson",
+       6.6953
+      ],
+      "Limited Optics": [
+       "Matthew Simpson",
+       8.4806
+      ],
+      "Open": [
+       "Mike Stanley",
+       6.4044
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       11.6505
+      ],
+      "Production": [
+       "Alan Tan",
+       2.9018
+      ]
+     }
+    },
+    {
+     "n": "2",
+     "name": "We Did Our Homework",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Jesse Jones",
+       11.33
+      ],
+      "Limited": [
+       "Shawn Ferris",
+       3.6269
+      ],
+      "Limited 10": [
+       "DeShawn Johnson",
+       7.7922
+      ],
+      "Limited Optics": [
+       "Jesse Jones",
+       10.1322
+      ],
+      "Open": [
+       "Mike Stanley",
+       5.4409
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       11.4833
+      ],
+      "Production": [
+       "Alan Tan",
+       5.6537
+      ]
+     }
+    },
+    {
+     "n": "3",
+     "name": "This could be the Greatest Night of Our Lives",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Isaiah Barr",
+       8.7912
+      ],
+      "Limited": [
+       "Shawn Ferris",
+       5.0534
+      ],
+      "Limited 10": [
+       "DeShawn Johnson",
+       7.3871
+      ],
+      "Limited Optics": [
+       "Jesse Jones",
+       9.2466
+      ],
+      "Open": [
+       "Mike Stanley",
+       6.7708
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       10.9489
+      ],
+      "Production": [
+       "Alan Tan",
+       5.835
+      ]
+     }
+    },
+    {
+     "n": "4",
+     "name": "And Now For Something Completely Different",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Isaiah Barr",
+       9.1792
+      ],
+      "Limited": [
+       "Shawn Ferris",
+       0.8
+      ],
+      "Limited 10": [
+       "DeShawn Johnson",
+       4.893
+      ],
+      "Limited Optics": [
+       "Matthew Simpson",
+       9.1566
+      ],
+      "Open": [
+       "Mike Stanley",
+       2.9146
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       11.5108
+      ],
+      "Production": [
+       "Alan Tan",
+       4.0726
+      ]
+     }
+    },
+    {
+     "n": "5",
+     "name": "Cross Road Blues",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Isaiah Barr",
+       8.1019
+      ],
+      "Limited": [
+       "Shawn Ferris",
+       4.2869
+      ],
+      "Limited 10": [
+       "DeShawn Johnson",
+       5.9146
+      ],
+      "Limited Optics": [
+       "Matthew Simpson",
+       7.8571
+      ],
+      "Open": [
+       "Mike Stanley",
+       4.0341
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       8.3117
+      ],
+      "Production": [
+       "Alan Tan",
+       5.4054
+      ]
+     }
+    },
+    {
+     "n": "6",
+     "name": "THS Short Course",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Matthew Simpson",
+       8.631
+      ],
+      "Limited": [
+       "Shawn Ferris",
+       4.6753
+      ],
+      "Limited 10": [
+       "DeShawn Johnson",
+       0.8368
+      ],
+      "Limited Optics": [
+       "Matthew Simpson",
+       8.7209
+      ],
+      "Open": [
+       "Mike Stanley",
+       5.0326
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       8.8608
+      ],
+      "Production": [
+       "Alan Tan",
+       6.0423
+      ]
+     }
+    },
+    {
+     "n": "7",
+     "name": "El Presidente",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "John Meyers",
+       10.327
+      ],
+      "Limited": [
+       "Shawn Ferris",
+       4.5378
+      ],
+      "Limited 10": [
+       "DeShawn Johnson",
+       6.5789
+      ],
+      "Limited Optics": [
+       "Matthew Simpson",
+       8.6486
+      ],
+      "Open": [
+       "Mike Stanley",
+       5.2922
+      ],
+      "PCC": [
+       "Shaun Holyfield",
+       8.3721
+      ],
+      "Production": [
+       "Alan Tan",
+       3.5191
+      ]
+     }
+    },
+    {
+     "n": "8",
+     "name": "Righty Tighty",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Jesse Jones",
+       7.5571
+      ],
+      "Limited": [
+       "Shawn Ferris",
+       2.6741
+      ],
+      "Limited 10": [
+       "DeShawn Johnson",
+       4.326
+      ],
+      "Limited Optics": [
+       "Matthew Simpson",
+       7.6717
+      ],
+      "Open": [
+       "Mike Stanley",
+       1.8271
+      ],
+      "PCC": [
+       "Shaun Holyfield",
+       6.8348
+      ],
+      "Production": [
+       "Alan Tan",
+       4.5179
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "2026-07-12-brrc-uspsa-defensive-pistol-match-july-2026-bedford-boys-practical-shooters",
@@ -76,7 +938,164 @@
     "Open": 3,
     "PCC": 1,
     "Production": 3
-   }
+   },
+   "stages": [
+    {
+     "n": "1",
+     "name": "Stage 1 Tight Spaces",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Isaiah Barr",
+       6.6129
+      ],
+      "Limited": [
+       "Paul Deel",
+       6.0651
+      ],
+      "Limited Optics": [
+       "Jesse Jones",
+       6.0901
+      ],
+      "Open": [
+       "Jordan Parker",
+       8.0408
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       6.296
+      ],
+      "Production": [
+       "Alan Tan",
+       4.5522
+      ]
+     }
+    },
+    {
+     "n": "2",
+     "name": "Stage 2 Classifier 1901 Hi Jinx",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Ryan Esquirell",
+       7.5843
+      ],
+      "Limited": [
+       "Bill Meegan",
+       5.0584
+      ],
+      "Limited Optics": [
+       "Jesse Jones",
+       7.2013
+      ],
+      "Open": [
+       "Jordan Parker",
+       9.9237
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       7.5145
+      ],
+      "Production": [
+       "Alan Tan",
+       4.0096
+      ]
+     }
+    },
+    {
+     "n": "3",
+     "name": "Stage 3 T Moblie",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Andrew Cojocarescu",
+       6.3257
+      ],
+      "Limited": [
+       "Bill Meegan",
+       3.6948
+      ],
+      "Limited Optics": [
+       "Jacob Vinson",
+       4.9466
+      ],
+      "Open": [
+       "Jordan Parker",
+       6.3532
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       4.9256
+      ],
+      "Production": [
+       "Alan Tan",
+       3.018
+      ]
+     }
+    },
+    {
+     "n": "4",
+     "name": "Stage 4 Moveus Shooteus",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Isaiah Barr",
+       9.4053
+      ],
+      "Limited": [
+       "Paul Deel",
+       5.3759
+      ],
+      "Limited Optics": [
+       "Jesse Jones",
+       7.7206
+      ],
+      "Open": [
+       "Jordan Parker",
+       9.272
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       8.5494
+      ],
+      "Production": [
+       "Alan Tan",
+       3.8476
+      ]
+     }
+    },
+    {
+     "n": "5",
+     "name": "Stage 5 Hoseus Mazeus Treacherous",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Isaiah Barr",
+       6.4695
+      ],
+      "Limited": [
+       "Paul Deel",
+       4.8273
+      ],
+      "Limited Optics": [
+       "Jesse Jones",
+       5.3011
+      ],
+      "Open": [
+       "Jordan Parker",
+       6.4037
+      ],
+      "PCC": [
+       "Andrew Shuler",
+       6.4084
+      ],
+      "Production": [
+       "Alan Tan",
+       4.6653
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "2026-08-29-brrc-uspsa-defensive-pistol-match-august-2026-bedford-boys-practical-shooters",
@@ -91,7 +1110,257 @@
     "Open": 4,
     "PCC": 5,
     "Production": 2
-   }
+   },
+   "stages": [
+    {
+     "n": "1",
+     "name": "Stage 1 Up To A Point",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Egan Patterson",
+       6.9902
+      ],
+      "Limited": [
+       "Brandon Martin",
+       3.8988
+      ],
+      "Limited Optics": [
+       "Paul Deel",
+       6.2963
+      ],
+      "Open": [
+       "Patrick Thammavong",
+       5.4329
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       7.2738
+      ],
+      "Production": [
+       "Chris Slocum",
+       3.7438
+      ]
+     }
+    },
+    {
+     "n": "2",
+     "name": "Stage 2 Weak Handed Up To A Point",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Matt Brown",
+       3.159
+      ],
+      "Limited": [
+       "Brandon Martin",
+       1.8705
+      ],
+      "Limited Optics": [
+       "Paul Deel",
+       3.1638
+      ],
+      "Open": [
+       "Jonathan Garcia",
+       2.4459
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       4.0214
+      ],
+      "Production": [
+       "Chris Slocum",
+       2.6641
+      ]
+     }
+    },
+    {
+     "n": "3",
+     "name": "Stage 3 How Many Spots",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Jordan Parker",
+       8.67
+      ],
+      "Limited": [
+       "Chad Stilley",
+       2.0017
+      ],
+      "Limited Optics": [
+       "Paul Deel",
+       7.6271
+      ],
+      "Open": [
+       "Patrick Thammavong",
+       6.2128
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       7.6159
+      ],
+      "Production": [
+       "Chris Slocum",
+       4.3935
+      ]
+     }
+    },
+    {
+     "n": "4",
+     "name": "Stage 4 Classifier 2406 Surely You Cant Be Serious",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Jordan Parker",
+       9.1121
+      ],
+      "Limited": [
+       "Chad Stilley",
+       4.9938
+      ],
+      "Limited Optics": [
+       "Paul Deel",
+       7.9777
+      ],
+      "Open": [
+       "Patrick Thammavong",
+       7.772
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       8.7558
+      ],
+      "Production": [
+       "Chris Slocum",
+       4.0475
+      ]
+     }
+    },
+    {
+     "n": "5",
+     "name": "Stage 5 Windows and Doors and More OH MY",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Andrew Shuler",
+       5.3579
+      ],
+      "Limited": [
+       "Brandon Martin",
+       3.1153
+      ],
+      "Limited Optics": [
+       "Paul Deel",
+       4.6323
+      ],
+      "Open": [
+       "Patrick Thammavong",
+       3.9553
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       5.3804
+      ],
+      "Production": [
+       "Chris Slocum",
+       3.3549
+      ]
+     }
+    },
+    {
+     "n": "6",
+     "name": "Stage 6 Bill Drill Bragging Rights",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Andrew Cojocarescu",
+       16.5517
+      ],
+      "Limited": [
+       "Brandon Martin",
+       9.0535
+      ],
+      "Limited Optics": [
+       "Paul Deel",
+       10.8374
+      ],
+      "Open": [
+       "Leo Gannon",
+       12.0172
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       18.5185
+      ],
+      "Production": [
+       "Chris Slocum",
+       10.4
+      ]
+     }
+    },
+    {
+     "n": "7",
+     "name": "Stage 7 Smooth Operator",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Egan Patterson",
+       7.6973
+      ],
+      "Limited": [
+       "Brandon Martin",
+       3.7645
+      ],
+      "Limited Optics": [
+       "Paul Deel",
+       6.2534
+      ],
+      "Open": [
+       "Patrick Thammavong",
+       6.243
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       8.4286
+      ],
+      "Production": [
+       "Chris Slocum",
+       3.2914
+      ]
+     }
+    },
+    {
+     "n": "8",
+     "name": "Stage 8 Not Quite As Smooth",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Travis Ciminello",
+       4.2616
+      ],
+      "Limited": [
+       "Chad Stilley",
+       2.0059
+      ],
+      "Limited Optics": [
+       "Jacob Bauchou",
+       3.1966
+      ],
+      "Open": [
+       "Patrick Thammavong",
+       3.4582
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       5.9671
+      ],
+      "Production": [
+       "Chris Slocum",
+       1.7233
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "2026-09-13-brrc-uspsa-defensive-pistol-match-september-2026-bedford-boys-practical-shooters",
@@ -105,7 +1374,194 @@
     "Open": 1,
     "PCC": 2,
     "Production": 1
-   }
+   },
+   "stages": [
+    {
+     "n": "1",
+     "name": "Stage 1 Pretty Much A Hose Fest",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Jordan Parker",
+       13.2841
+      ],
+      "Limited Optics": [
+       "Paul Deel",
+       12.8911
+      ],
+      "Open": [
+       "Leo Gannon",
+       6.3179
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       12.8878
+      ],
+      "Production": [
+       "Fred Sloan",
+       4.6261
+      ]
+     }
+    },
+    {
+     "n": "2",
+     "name": "Stage 2 A More Memorable Stage",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Andrew Shuler",
+       7.8861
+      ],
+      "Limited Optics": [
+       "Paul Deel",
+       7.5512
+      ],
+      "Open": [
+       "Leo Gannon",
+       3.9674
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       9.4317
+      ],
+      "Production": [
+       "Fred Sloan",
+       2.7444
+      ]
+     }
+    },
+    {
+     "n": "3",
+     "name": "Stage 3 Classifier 20 02 Deja Vu",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Matt Brown",
+       8.5496
+      ],
+      "Limited Optics": [
+       "Paul Deel",
+       9.2652
+      ],
+      "Open": [
+       "Leo Gannon",
+       3.1847
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       9.0121
+      ],
+      "Production": [
+       "Fred Sloan",
+       2.7586
+      ]
+     }
+    },
+    {
+     "n": "4",
+     "name": "Stage 4 Shoot Your Way In And Out Of A Paper Bag",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Jordan Parker",
+       7.2435
+      ],
+      "Limited Optics": [
+       "Paul Deel",
+       6.1868
+      ],
+      "Open": [
+       "Leo Gannon",
+       3.6797
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       6.3182
+      ],
+      "Production": [
+       "Fred Sloan",
+       2.214
+      ]
+     }
+    },
+    {
+     "n": "5",
+     "name": "Stage 5 A Long Walk",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Jordan Parker",
+       7.5157
+      ],
+      "Limited Optics": [
+       "Paul Deel",
+       6.6427
+      ],
+      "Open": [
+       "Leo Gannon",
+       3.9662
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       8.0637
+      ],
+      "Production": [
+       "Fred Sloan",
+       2.4472
+      ]
+     }
+    },
+    {
+     "n": "6",
+     "name": "Stage 6 Failure To Stop Bragging Rights",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Andrew Shuler",
+       7.8313
+      ],
+      "Limited Optics": [
+       "Paul Deel",
+       8.0645
+      ],
+      "Open": [
+       "Leo Gannon",
+       5.2632
+      ],
+      "PCC": [
+       "Damien Farris",
+       7.9365
+      ]
+     }
+    },
+    {
+     "n": "7",
+     "name": "Stage 7 Get Up And Lay It Down",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Jordan Parker",
+       5.5956
+      ],
+      "Limited Optics": [
+       "David Chang",
+       4.1619
+      ],
+      "Open": [
+       "Leo Gannon",
+       2.879
+      ],
+      "PCC": [
+       "Mike Sharrett",
+       6.2767
+      ],
+      "Production": [
+       "Fred Sloan",
+       1.0633
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "2026-10-31-brrc-uspsa-defensive-pistol-match-october-2026-bedford-boys-practical-shooters",
@@ -120,7 +1576,253 @@
     "Open": 4,
     "PCC": 3,
     "Production": 1
-   }
+   },
+   "stages": [
+    {
+     "n": "1",
+     "name": "Stage 1 Fast Is Fine",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Jordan Parker",
+       11.2335
+      ],
+      "Limited": [
+       "James Lavoie",
+       4.3461
+      ],
+      "Limited Optics": [
+       "Paul Bauchou",
+       7.8431
+      ],
+      "Open": [
+       "Jeremy Brooks",
+       5.9443
+      ],
+      "PCC": [
+       "Paul Deel",
+       10.4508
+      ],
+      "Production": [
+       "Wade Wickline",
+       5.6522
+      ]
+     }
+    },
+    {
+     "n": "2",
+     "name": "Stage 2 Accuracy is Final",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Jordan Parker",
+       8.1433
+      ],
+      "Limited": [
+       "James Lavoie",
+       3.2918
+      ],
+      "Limited Optics": [
+       "Paul Bauchou",
+       5.3861
+      ],
+      "Open": [
+       "Jeremy Brooks",
+       4.4066
+      ],
+      "PCC": [
+       "Todd Asselborn",
+       5.8685
+      ],
+      "Production": [
+       "Wade Wickline",
+       3.1403
+      ]
+     }
+    },
+    {
+     "n": "3",
+     "name": "8x3 Trigger Freeze",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Braden Aaby",
+       12.926
+      ],
+      "Limited": [
+       "James Lavoie",
+       4.7328
+      ],
+      "Limited Optics": [
+       "Zack Brown",
+       7.514
+      ],
+      "Open": [
+       "Jonathan Garcia",
+       9.5552
+      ],
+      "PCC": [
+       "Paul Deel",
+       11.0454
+      ],
+      "Production": [
+       "Wade Wickline",
+       4.0219
+      ]
+     }
+    },
+    {
+     "n": "4",
+     "name": "Stage 4 Roll Out Of The Barrels",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Jordan Parker",
+       7.6018
+      ],
+      "Limited": [
+       "James Lavoie",
+       4.0144
+      ],
+      "Limited Optics": [
+       "Paul Bauchou",
+       6.5399
+      ],
+      "Open": [
+       "Jonathan Garcia",
+       5.5182
+      ],
+      "PCC": [
+       "Bill Meegan",
+       5.9299
+      ],
+      "Production": [
+       "Wade Wickline",
+       5.1901
+      ]
+     }
+    },
+    {
+     "n": "5",
+     "name": "Stage 5 Did You Ever See A Shooter",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Jordan Parker",
+       7.0537
+      ],
+      "Limited": [
+       "James Lavoie",
+       2.3085
+      ],
+      "Limited Optics": [
+       "Paul Bauchou",
+       5.3404
+      ],
+      "Open": [
+       "John Wimmer",
+       3.9645
+      ],
+      "PCC": [
+       "Paul Deel",
+       5.3504
+      ],
+      "Production": [
+       "Wade Wickline",
+       3.8556
+      ]
+     }
+    },
+    {
+     "n": "6",
+     "name": "Stage 6 Immediate Incapacitation",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Braden Aaby",
+       5.9172
+      ],
+      "Limited Optics": [
+       "Paul Bauchou",
+       3.8217
+      ],
+      "Open": [
+       "Nickolas Monteleone",
+       2.9091
+      ],
+      "PCC": [
+       "Bill Meegan",
+       11.4286
+      ],
+      "Production": [
+       "Wade Wickline",
+       4.0984
+      ]
+     }
+    },
+    {
+     "n": "7",
+     "name": "Stage 7 The Steel and Swinger Two Step",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Jordan Parker",
+       5.515
+      ],
+      "Limited": [
+       "James Lavoie",
+       2.9668
+      ],
+      "Limited Optics": [
+       "Paul Bauchou",
+       4.28
+      ],
+      "Open": [
+       "Jonathan Garcia",
+       3.7541
+      ],
+      "PCC": [
+       "Paul Deel",
+       3.6988
+      ],
+      "Production": [
+       "Wade Wickline",
+       3.0764
+      ]
+     }
+    },
+    {
+     "n": "8",
+     "name": "Stage 8 The Dance Of The One Armed Man",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Jordan Parker",
+       3.5656
+      ],
+      "Limited": [
+       "James Lavoie",
+       1.0434
+      ],
+      "Limited Optics": [
+       "Paul Bauchou",
+       2.8812
+      ],
+      "Open": [
+       "Nickolas Monteleone",
+       2.5628
+      ],
+      "PCC": [
+       "Paul Deel",
+       3.3684
+      ],
+      "Production": [
+       "Wade Wickline",
+       2.2253
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "2026-12-13-brrc-uspsa-classifier-match-december-2026-bedford-boys-practical-shooters",
@@ -135,7 +1837,257 @@
     "Limited Optics": 18,
     "Open": 2,
     "PCC": 3
-   }
+   },
+   "stages": [
+    {
+     "n": "1",
+     "name": "Let Him Cook",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Daniel Parish",
+       8.9054
+      ],
+      "Limited": [
+       "Christopher Stasen",
+       4.4231
+      ],
+      "Limited 10": [
+       "Jonathan Garcia",
+       4.6463
+      ],
+      "Limited Optics": [
+       "Rodie Heater",
+       10.4218
+      ],
+      "Open": [
+       "Andrew Thymius",
+       6.146
+      ],
+      "PCC": [
+       "Luke Flaugher",
+       7.8902
+      ]
+     }
+    },
+    {
+     "n": "2",
+     "name": "Mike Who?",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Andrew Cojocarescu",
+       8.2902
+      ],
+      "Limited": [
+       "Christopher Stasen",
+       3.69
+      ],
+      "Limited 10": [
+       "Jonathan Garcia",
+       5.509
+      ],
+      "Limited Optics": [
+       "Jesse Jones",
+       8.1772
+      ],
+      "Open": [
+       "Nickolas Monteleone",
+       4.7805
+      ],
+      "PCC": [
+       "Luke Flaugher",
+       7.9114
+      ]
+     }
+    },
+    {
+     "n": "3",
+     "name": "Uprange? Seriously",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Ryan Esquirell",
+       7.3082
+      ],
+      "Limited": [
+       "Christopher Stasen",
+       4.252
+      ],
+      "Limited 10": [
+       "Jonathan Garcia",
+       3.0899
+      ],
+      "Limited Optics": [
+       "Samuel DeMar",
+       7.2539
+      ],
+      "Open": [
+       "Nickolas Monteleone",
+       5.0802
+      ],
+      "PCC": [
+       "Luke Flaugher",
+       5.8343
+      ]
+     }
+    },
+    {
+     "n": "4",
+     "name": "Downrange? Obviously",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Daniel Parish",
+       8.1566
+      ],
+      "Limited": [
+       "Christopher Stasen",
+       3.6657
+      ],
+      "Limited 10": [
+       "Jonathan Garcia",
+       4.5101
+      ],
+      "Limited Optics": [
+       "Jesse Jones",
+       8.1042
+      ],
+      "Open": [
+       "Nickolas Monteleone",
+       6.1267
+      ],
+      "PCC": [
+       "Luke Flaugher",
+       7.6087
+      ]
+     }
+    },
+    {
+     "n": "5",
+     "name": "This could be the Greatest Night of Our Lives",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Jesse Jones",
+       10.0719
+      ],
+      "Limited": [
+       "Christopher Stasen",
+       0.4124
+      ],
+      "Limited 10": [
+       "Jonathan Garcia",
+       6.0475
+      ],
+      "Limited Optics": [
+       "Rodie Heater",
+       9.5563
+      ],
+      "Open": [
+       "Nickolas Monteleone",
+       6.413
+      ],
+      "PCC": [
+       "Luke Flaugher",
+       9.3023
+      ]
+     }
+    },
+    {
+     "n": "6",
+     "name": "Descent Into Madness",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Daniel Parish",
+       6.3854
+      ],
+      "Limited": [
+       "Christopher Stasen",
+       2.7408
+      ],
+      "Limited 10": [
+       "Jonathan Garcia",
+       2.6863
+      ],
+      "Limited Optics": [
+       "Robbie Hearn",
+       6.6116
+      ],
+      "Open": [
+       "Andrew Thymius",
+       3.6765
+      ],
+      "PCC": [
+       "Luke Flaugher",
+       7.8804
+      ]
+     }
+    },
+    {
+     "n": "7",
+     "name": "Tick-Tock",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Ryan Esquirell",
+       9.25
+      ],
+      "Limited": [
+       "Christopher Stasen",
+       4.7676
+      ],
+      "Limited 10": [
+       "Jonathan Garcia",
+       4.9307
+      ],
+      "Limited Optics": [
+       "Robbie Hearn",
+       9.1487
+      ],
+      "Open": [
+       "Andrew Thymius",
+       5.2989
+      ],
+      "PCC": [
+       "Luke Flaugher",
+       9.219
+      ]
+     }
+    },
+    {
+     "n": "8",
+     "name": "The Thrill Of The Bill Drill",
+     "fixed": false,
+     "win": {
+      "Carry Optics": [
+       "Andrew Cojocarescu",
+       7.2905
+      ],
+      "Limited": [
+       "Christopher Stasen",
+       5.3595
+      ],
+      "Limited 10": [
+       "Jonathan Garcia",
+       5.3176
+      ],
+      "Limited Optics": [
+       "Andrew Cojocarescu",
+       8.0769
+      ],
+      "Open": [
+       "Nickolas Monteleone",
+       6.6083
+      ],
+      "PCC": [
+       "Luke Flaugher",
+       7.7263
+      ]
+     }
+    }
+   ]
   }
  ],
  "divisions": [

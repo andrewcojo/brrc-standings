@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Bedford Boys season standings.
+"""Club season standings for USPSA matches.
 
+Usage: python3 standings.py [club folder]   (default: this folder)
+
+The club folder holds club.json (name, subtitle, aliases...) and matches/YYYY/.
 Reads match results (PractiScore "Web Report" .txt files, or a results page
 saved as PDF) from matches/YYYY/ and writes data.json with per-division season
 standings using the Rowan-style formula:
@@ -24,10 +27,21 @@ DIVISIONS = ["Carry Optics", "Limited Optics", "Limited 10", "Limited", "Open",
              "PCC", "Production", "Single Stack", "Revolver"]
 
 
-# The same person entered under different spellings (lowercase key -> name to use)
-ALIASES = {
-    "leo v": "Leo Vandoros",
-}
+# Per-club settings, from club.json in the club folder (see load_club)
+CLUB = {}
+ALIASES = {}        # the same person entered under different spellings (lowercase key -> name to use)
+MEMBER_FIXES = {}   # member numbers typed wrong at one match (wrong -> right)
+
+
+def load_club(folder):
+    """Read club.json: title, subtitle, prefix (regex stripped from match names), aliases, member_fixes."""
+    global CLUB, ALIASES, MEMBER_FIXES
+    path = folder / "club.json"
+    if not path.exists():
+        sys.exit(f"No club.json in {folder}")
+    CLUB = json.loads(path.read_text())
+    ALIASES = {k.lower(): v for k, v in CLUB.get("aliases", {}).items()}
+    MEMBER_FIXES = CLUB.get("member_fixes", {})
 
 
 def title(name):
@@ -51,7 +65,7 @@ def clean_member(mem):
 # ---------- PractiScore web report (.txt) ----------
 
 def parse_report(text):
-    info, comps, stages, scores = {}, {}, {}, []
+    info, comps, stages, scores, names = {}, {}, {}, [], {}
     fixed = set()   # Fixed Time stages: points shot count as-is, not scaled by hit factor
     d_hdr = h_hdr = None
     for line in text.splitlines():
@@ -69,6 +83,7 @@ def parse_report(text):
         elif line.startswith("G "):
             f = line[2:].split(",")
             stages[f[0]] = float(f[3] or 0)
+            names[f[0]] = f[6].strip() if len(f) > 6 else ""
             if len(f) > 7 and f[7].strip().lower() == "fixed":
                 fixed.add(f[0])
         elif line.startswith("I "):
@@ -107,10 +122,14 @@ def parse_report(text):
             "member": clean_member(c.get("USPSA", "")),
             "division": c["Division"], "class": c.get("Class", ""),
             "points": 0.0 if dq else pts[cid], "dq": dq,
+            "match_points": c.get("Match Points", ""),
+            "stages": {st: v for (c2, st), v in hf.items() if c2 == cid},
         })
     name = info.get("Match name", "")
     m, d, y = info.get("Match date", "01/01/1900").split("/")
-    return {"name": name, "date": f"{y}-{m}-{d}", "official": True}, results
+    stage_list = [{"n": st, "name": names.get(st, ""), "fixed": st in fixed}
+                  for st in sorted(stages, key=lambda x: int(x) if x.isdigit() else 0)]
+    return {"name": name, "date": f"{y}-{m}-{d}", "official": True, "stages": stage_list}, results
 
 
 # ---------- Results page saved as PDF (combined results) ----------
@@ -161,6 +180,7 @@ def build(paths):
     for meta, rows in matches.values():
         for r in rows:
             r["name"] = ALIASES.get(r["name"].lower(), r["name"])
+            r["member"] = MEMBER_FIXES.get(r["member"], r["member"])
     names_to_key = {}
     for meta, rows in matches.values():
         for r in rows:
@@ -183,9 +203,18 @@ def build(paths):
             s["scores"][meta["id"]] = round(max(pct, s["scores"].get(meta["id"], 0)), 2)
             s.update(name=r["name"], member=r["member"] or s.get("member", ""), cls=r["class"])
             counts[r["division"]] += 1
+        stage_list = []
+        for st in meta.get("stages", []):
+            win = {}
+            for r in rows:
+                v = r.get("stages", {}).get(st["n"], 0)
+                if v > 0 and v > win.get(r["division"], ("", 0))[1]:
+                    win[r["division"]] = (r["name"], round(v, 4))
+            stage_list.append({"n": st["n"], "name": st["name"], "fixed": st["fixed"],
+                               "win": {d: list(w) for d, w in win.items()}})
         match_list.append({"id": meta["id"], "name": meta["name"], "date": meta["date"],
                            "official": meta["official"], "shooters": len(rows),
-                           "divisions": dict(counts)})
+                           "divisions": dict(counts), "stages": stage_list})
 
     out = []
     for div in sorted(divs, key=lambda d: (-len(divs[d]), d)):
@@ -205,7 +234,8 @@ def write_site(folder, data, template, base):
     """index.html (average % view) and points.html (best-N points backup) for one season."""
     folder.mkdir(exist_ok=True)
     (folder / "data.json").write_text(json.dumps(data, indent=1))
-    page = dict(data, base=base)
+    page = dict(data, base=base, club=CLUB.get("title", ""), prefix=CLUB.get("prefix", ""))
+    template = template.replace("__CLUB__", CLUB.get("title", "")).replace("__SUB__", CLUB.get("subtitle", ""))
     html = template.replace("/*DATA*/null", json.dumps(page, separators=(",", ":")).replace("</", "<\\/"))
     (folder / "index.html").write_text(html.replace("/*MODE*/'points'", "'alt'"))
     (folder / "points.html").write_text(html.replace("/*MODE*/'points'", "'points'"))
@@ -213,12 +243,13 @@ def write_site(folder, data, template, base):
 
 if __name__ == "__main__":
     # one season per folder: matches/2026/, matches/2027/, ...
-    root = Path(__file__).parent
+    root = Path(sys.argv[1]).expanduser().resolve() if len(sys.argv) > 1 else Path(__file__).parent
+    load_club(root)
     loose = [p.name for p in (root / "matches").iterdir() if p.is_file() and p.suffix.lower() in (".txt", ".pdf")]
     if loose:
         sys.exit(f"Move these into a year folder (matches/YYYY/): {', '.join(loose)}")
     years = sorted(p.name for p in (root / "matches").iterdir() if p.is_dir() and re.fullmatch(r"\d{4}", p.name))
-    template = (root / "template.html").read_text()
+    template = (Path(__file__).parent / "template.html").read_text()
     for year in years:
         files = [p for p in (root / "matches" / year).iterdir() if p.suffix.lower() in (".txt", ".pdf")]
         data = build(files)

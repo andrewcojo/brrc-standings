@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bedford Boys Season Standings</title>
+<title>__CLUB__ Season Standings</title>
 <meta name="claude:search" content="Season-long USPSA standings for a club's monthly matches, ranked by division. Pick a division, search for a shooter and open a row to see every match score. A clean navy, red and white league table with condensed sporty headings. Also called a points race, series leaderboard or club championship table.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -68,6 +68,17 @@ header a{color:inherit}
 tbody tr.row.out td{color:var(--mute)}
 tbody tr.row.out td.pts{font-weight:500}
 .sm{display:none}
+.trend{display:block;width:100%;max-width:560px;height:64px;margin:4px 0 12px;overflow:visible}
+.trend .grid{stroke:var(--rule);stroke-width:1}
+.trend .ln{fill:none;stroke:var(--navy);stroke-width:2;vector-effect:non-scaling-stroke}
+:root .trend .ln{stroke:light-dark(#14295c,#8fa6d6)}
+.trend .dot{fill:var(--red)}
+.trend text{fill:var(--mute);font-size:11px}
+.mlist details{grid-column:1/-1;margin-top:4px}
+.mlist summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:32px;display:flex;align-items:center}
+.stg{width:100%;font-size:14px;margin-top:6px}
+.stg td,.stg th{padding:6px 8px;white-space:normal}
+.stg td.n{white-space:nowrap}
 @media(max-width:700px){
  header .wrap{grid-template-columns:minmax(0,1fr);gap:16px}
  h1{margin-bottom:8px}
@@ -102,8 +113,8 @@ tbody tr.row.out td.pts{font-weight:500}
 <header class="band">
  <div class="wrap">
   <div>
-   <h1 id="title">Bedford Boys Season Standings</h1>
-   <p id="sub">USPSA monthly matches at Bedford Rifle and Revolver Club, ranked within each division.</p>
+   <h1 id="title">__CLUB__ Season Standings</h1>
+   <p id="sub">__SUB__</p>
    <p class="view alt">Ranked by average match %. <a class="other" href="points.html">See the best-<span class="bn"></span> points standings</a></p>
    <p class="view years" id="years" hidden></p>
    <p class="view pts-only">Backup view, ranked by best-<span class="bn"></span> points. <a class="other" href="./">Back to the main standings</a></p>
@@ -148,6 +159,7 @@ tbody tr.row.out td.pts{font-weight:500}
   </div>
   <div>
    <h3>Matches this season</h3>
+   <p class="note">Open a match to see who won each stage in the division you picked above.</p>
    <ul class="mlist" id="mlist"></ul>
   </div>
  </div>
@@ -164,7 +176,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const fmtDate = d => { const [y,m,dd] = d.split('-').map(Number); return new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); };
-const shortName = n => n.replace(/\(.*?\)/g,'').replace(/^BRRC\s+/i,'').replace(/\s+/g,' ').trim();
+const PREFIX = DATA.prefix ? new RegExp(DATA.prefix, 'i') : null;
+const shortName = n => { n = n.replace(/\(.*?\)/g,''); if (PREFIX) n = n.replace(PREFIX,''); return n.replace(/\s+/g,' ').trim(); };
 const mById = Object.fromEntries(DATA.matches.map(m => [m.id, m]));
 const year = DATA.year || (DATA.matches.length ? DATA.matches[DATA.matches.length-1].date.slice(0,4) : '');
 const FINAL = DATA.final !== false;
@@ -180,7 +193,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 const EASE = 'cubic-bezier(.2,.8,.2,1)';
 const detRow = inner => `<tr class="det"><td colspan="6"><div class="reveal"><div class="reveal-in">${inner}</div></div></td></tr>`;
 
-$('#title').textContent = `Bedford Boys ${year} Season Standings`;
+$('#title').textContent = `${DATA.club} ${year} Season Standings`;
 document.querySelectorAll('.bn').forEach(e => e.textContent = DATA.bestN);
 document.querySelectorAll('.mn').forEach(e => e.textContent = MIN);
 if (MODE !== 'alt') document.title = document.title.replace('Season Standings', 'Points Standings (Backup)');
@@ -194,16 +207,37 @@ $('#divs').innerHTML = DATA.divisions.map(d =>
   `<button type="button" id="d-${slug(d.division)}" data-d="${esc(d.division)}" aria-pressed="false">${esc(d.division)}<span>${d.standings.length}</span></button>`).join('');
 $('#divs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) location.hash = slug(b.dataset.d); });
 
-$('#mlist').innerHTML = DATA.matches.slice().reverse().map(m =>
-  `<li><time>${esc(fmtDate(m.date))}</time><span>${esc(shortName(m.name))}${m.official ? '' : '<br><span class="tag">From the saved results page; scores may move a few tenths once the official report is loaded</span>'}</span><span class="note">${m.shooters} shooters</span></li>`).join('');
 $('#foot').textContent = `Scores from PractiScore results. ${DATA.matches.length} match${DATA.matches.length===1?'':'es'} loaded.`;
 
+function trend(scores) {
+  const ms = DATA.matches, W = 560, H = 64, P = 8;
+  if (Object.keys(scores).length < 2) return '';
+  const x = i => ms.length > 1 ? P + i * (W - 2 * P) / (ms.length - 1) : W / 2;
+  const vals = Object.values(scores), lo = Math.max(0, Math.floor(Math.min(...vals) / 10) * 10 - 10);
+  const y = v => H - 14 - (v - lo) / (100 - lo) * (H - 22);
+  const pts = ms.map((m, i) => m.id in scores ? [x(i), y(scores[m.id]), scores[m.id], m] : null).filter(Boolean);
+  const label = `Match % at each match shot this season: ${pts.map(p => fmtDate(p[3].date) + ' ' + p[2].toFixed(1) + '%').join(', ')}`;
+  return `<svg class="trend" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(label)}">` +
+    `<line class="grid" x1="${P}" x2="${W - P}" y1="${y(100)}" y2="${y(100)}"/><text x="${W - P}" y="${y(100) - 3}" text-anchor="end">100%</text>` +
+    `<polyline class="ln" points="${pts.map(p => p[0] + ',' + p[1]).join(' ')}"/>` +
+    pts.map(p => `<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="3.5"/>`).join('') +
+    `<text x="${P}" y="${H - 1}">${esc(fmtDate(ms[0].date).replace(/,.*/, ''))}</text><text x="${W - P}" y="${H - 1}" text-anchor="end">${esc(fmtDate(ms[ms.length - 1].date).replace(/,.*/, ''))}</text></svg>`;
+}
+function renderMatches() {
+  $('#mlist').innerHTML = DATA.matches.slice().reverse().map(m => {
+    const stg = (m.stages || []).map(st => { const w = (st.win || {})[cur]; return w ? `<tr><td>${esc(st.n)}. ${esc(st.name)}</td><td>${esc(w[0])}</td><td class="n">${st.fixed ? w[1].toFixed(0) + ' pts' : w[1].toFixed(4) + ' HF'}</td></tr>` : ''; }).join('');
+    return `<li><time>${esc(fmtDate(m.date))}</time><span>${esc(shortName(m.name))}${m.official ? '' : '<br><span class="tag">From the saved results page; scores may move a few tenths once the official report is loaded</span>'}</span><span class="note">${m.shooters} shooters</span>${stg ? `<details${openStages.has(m.id) ? ' open' : ''} data-m="${esc(m.id)}"><summary>${esc(cur)} stage winners</summary><table class="stg"><tbody>${stg}</tbody></table></details>` : ''}</li>`;
+  }).join('');
+}
+const openStages = new Set();
+$('#mlist').addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.m) d.open ? openStages.add(d.dataset.m) : openStages.delete(d.dataset.m); }, true);
 function render() {
   const d = DATA.divisions.find(x => x.division === cur);
   if (!d) return;
   document.querySelectorAll('#divs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === cur));
   const ab = document.querySelector('#divs button[aria-pressed=true]'); if (ab && ab.parentNode.scrollWidth > ab.parentNode.clientWidth) ab.parentNode.scrollTo({left: ab.offsetLeft - ab.parentNode.offsetLeft - 16, behavior: 'smooth'});
   $('#divname').textContent = d.division;
+  renderMatches();
   const q = $('#q').value.trim().toLowerCase();
   const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th','st','nd','rd'][n % 10] || 'th');
   let all;
@@ -232,7 +266,7 @@ function render() {
     const ids = Object.keys(s.scores).sort((a,b) => s.scores[b]-s.scores[a]);
     const counted = new Set(MODE === 'alt' ? ids : ids.slice(0, DATA.bestN));
     const sub = id => MODE === 'alt' ? ` · ${ord(s.places[id][0])} of ${s.places[id][1]}` : counted.has(id) ? '' : ' · not counted';
-    const inner = `<div class="chips">${
+    const inner = `${trend(s.scores)}<div class="chips">${
       Object.keys(s.scores).sort().map(id => `<div class="chip${counted.has(id)?'':' out'}"><b>${s.scores[id].toFixed(2)}%</b>${esc(fmtDate(mById[id].date))}${sub(id)}</div>`).join('')
     }</div>${MODE === 'alt' && !s.ok ? `<p class="note" style="margin:10px 0 0">${MIN - s.matches} more match${MIN - s.matches > 1 ? 'es' : ''} in ${esc(d.division)} to ${FINAL ? 'be ranked' : 'qualify for the final standings'}.</p>` : ''}${s.member ? `<p class="note" style="margin:10px 0 0">USPSA ${esc(s.member)}</p>` : ''}`;
     dets.set(key, inner);
@@ -254,7 +288,7 @@ function expand(row) {
   if (still.matches) return;
   const box = row.querySelector('.reveal');
   box.animate([{height: '0px'}, {height: box.offsetHeight + 'px'}], {duration: 300, easing: EASE});
-  row.querySelectorAll('.chip, .note').forEach((c, i) =>
+  row.querySelectorAll('.trend, .chip, .note').forEach((c, i) =>
     c.animate([{opacity: 0, transform: 'translateY(-6px)'}, {opacity: 1, transform: 'none'}], {duration: 260, delay: 40 + Math.min(i, 12) * 30, easing: EASE, fill: 'backwards'}));
 }
 function toggle(tr) {
