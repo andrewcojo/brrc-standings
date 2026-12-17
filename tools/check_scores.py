@@ -3,7 +3,7 @@
 
 Usage: python3 tools/check_scores.py [club folder or report files...]
 
-For every competitor in each report, the points standings.parse_report works out
+For every competitor in each report, the points uspsa_core.parse_report works out
 should equal that row's Match Points. Entries that never shot a stage (and
 aren't DQ'd) are skipped on purpose and listed as "skipped".
 """
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-import standings  # noqa: E402
+from uspsa_core import check_report  # noqa: E402
 
 args = [Path(a).expanduser() for a in sys.argv[1:]] or [Path(__file__).resolve().parent.parent]
 files = []
@@ -20,10 +20,7 @@ for a in args:
 
 bad = total = 0
 for f in files:
-    text = f.read_text(errors="replace")
-    meta, rows = standings.parse_report(text)
-    entries = sum(1 for line in text.splitlines() if line.startswith("E "))
-    wrong = [r for r in rows if abs(r["points"] - float(r["match_points"] or 0)) > 0.001]
+    meta, rows, wrong, entries = check_report(f.read_text(errors="replace"))
     total += len(rows)
     bad += len(wrong)
     dqs = ", ".join(r["name"] for r in rows if r["dq"])

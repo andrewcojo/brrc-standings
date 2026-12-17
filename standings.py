@@ -17,6 +17,9 @@ import json, re, subprocess, sys
 from collections import defaultdict
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # find uspsa_core under python3 -I too
+from uspsa_core import clean_member, member_key, parse_report, title  # noqa: E402,F401
+
 COUNT_SHARE = 10 / 12   # like Rowan's best 10 of 12: about 5 of every 6 matches count
 
 
@@ -42,94 +45,6 @@ def load_club(folder):
     CLUB = json.loads(path.read_text())
     ALIASES = {k.lower(): v for k, v in CLUB.get("aliases", {}).items()}
     MEMBER_FIXES = CLUB.get("member_fixes", {})
-
-
-def title(name):
-    name = " ".join(name.split())
-    return name.title() if name.isupper() or name.islower() else name
-
-
-def member_key(mem):
-    """A/TY/FY numbers keep their digits when a member renews; lifetime etc. stay as-is."""
-    mem = (mem or "").strip().upper()
-    m = re.fullmatch(r"(A|TY|FY|F)(\d+)", mem)
-    return m.group(2) if m else mem
-
-
-def clean_member(mem):
-    """Keep real USPSA numbers (A12345, TY123, L1234...); drop blanks like 'None' or 'Unsure'."""
-    mem = (mem or "").strip().upper().replace(" ", "")
-    return mem if re.fullmatch(r"[A-Z]{1,3}\d{2,}", mem) else ""
-
-
-# ---------- PractiScore web report (.txt) ----------
-
-def parse_report(text):
-    info, comps, stages, scores, names = {}, {}, {}, [], {}
-    fixed = set()   # Fixed Time stages: points shot count as-is, not scaled by hit factor
-    d_hdr = h_hdr = None
-    for line in text.splitlines():
-        line = line.rstrip("\r")
-        if line.startswith("$INFO"):
-            k, _, v = line[6:].partition(":")
-            info[k.strip()] = v.strip()
-        elif line.startswith("D "):
-            d_hdr = line[2:].split(",")
-        elif line.startswith("H "):
-            h_hdr = line[2:].split(",")
-        elif line.startswith("E "):
-            r = dict(zip(d_hdr, line[2:].split(",")))
-            comps[r["Comp"]] = r
-        elif line.startswith("G "):
-            f = line[2:].split(",")
-            stages[f[0]] = float(f[3] or 0)
-            names[f[0]] = f[6].strip() if len(f) > 6 else ""
-            if len(f) > 7 and f[7].strip().lower() == "fixed":
-                fixed.add(f[0])
-        elif line.startswith("I "):
-            scores.append(dict(zip(h_hdr, line[2:].split(","))))
-
-    # best hit factor per (division, stage)
-    hf, shot = {}, set()
-    for s in scores:
-        if s.get("DNF") != "Yes":
-            shot.add(s["Comp"])
-        c = comps.get(s["Comp"])
-        if not c:
-            continue
-        score = s.get("Total Points") if s["Stage"] in fixed else s.get("Hit Factor")
-        v = 0.0 if s.get("DQ") == "Yes" or c.get("DQPistol") == "Yes" else float(score or 0)
-        hf[(s["Comp"], s["Stage"])] = v
-    best = defaultdict(float)
-    for (cid, st), v in hf.items():
-        k = (comps[cid]["Division"], st)
-        best[k] = max(best[k], v)
-    pts = defaultdict(float)
-    for (cid, st), v in hf.items():
-        b = best[(comps[cid]["Division"], st)]
-        if st in fixed:
-            pts[cid] += v
-        elif b > 0:
-            pts[cid] += stages.get(st, 0) * v / b
-
-    results = []
-    for cid, c in comps.items():
-        dq = c.get("DQPistol") == "Yes"
-        if not dq and cid not in shot:
-            continue  # entered but never shot a stage (no-show re-entry): not a match attended
-        results.append({
-            "name": title(f'{c["FirstName"]} {c["LastName"]}'),
-            "member": clean_member(c.get("USPSA", "")),
-            "division": c["Division"], "class": c.get("Class", ""),
-            "points": 0.0 if dq else pts[cid], "dq": dq,
-            "match_points": c.get("Match Points", ""),
-            "stages": {st: v for (c2, st), v in hf.items() if c2 == cid},
-        })
-    name = info.get("Match name", "")
-    m, d, y = info.get("Match date", "01/01/1900").split("/")
-    stage_list = [{"n": st, "name": names.get(st, ""), "fixed": st in fixed}
-                  for st in sorted(stages, key=lambda x: int(x) if x.isdigit() else 0)]
-    return {"name": name, "date": f"{y}-{m}-{d}", "official": True, "stages": stage_list}, results
 
 
 # ---------- Results page saved as PDF (combined results) ----------

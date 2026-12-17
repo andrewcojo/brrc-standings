@@ -5,7 +5,7 @@ Year-long USPSA standings for Bedford Boys Practical Shooters (club VA46). GitHu
 ## When the user pastes a PractiScore report (text starting with `$PRACTISCORE`)
 1. Save it exactly as pasted, from `$PRACTISCORE` through `$END`, to `matches/YYYY/YYYY-MM Month.txt`, using the match date (for example `matches/2027/2027-01 January.txt`). The first match of a new year needs its year folder created. If it was downloaded as `report.txt` instead, `python3 tools/file_report.py .` moves the newest one from ~/Downloads into place.
 2. Run `python3 standings.py`. This rebuilds each season's `YYYY/` folder (`data.json`, `index.html` ranked by average match %, and `points.html`, the old best-N points table kept as a backup), and copies the latest season to the site root. `alt.html` only redirects to the main page, for old links.
-3. Check the result with `python3 tools/check_scores.py`: for each `E` row, the score `standings.parse_report` computes must equal that row's Match Points. Entries that never shot a stage and aren't DQ'd are skipped on purpose.
+3. Check the result with `python3 tools/check_scores.py`: for each `E` row, the score `uspsa_core.parse_report` computes must equal that row's Match Points. Entries that never shot a stage and aren't DQ'd are skipped on purpose.
 4. Commit and push to `main`. The site updates by itself.
 5. Tell the user who now leads each division on the main (average %) page, and point out anything odd: a name entered two ways (add it to `aliases` in `club.json`), or a member number that looks junk (`member_fixes`).
 
@@ -19,6 +19,8 @@ Year-long USPSA standings for Bedford Boys Practical Shooters (club VA46). GitHu
 Each folder `matches/YYYY/` is one season, built into `YYYY/` on the site; the home page always shows the latest season, with links to past ones. The latest season is a *running leaderboard* until a December match is loaded, then *final*. Past seasons are always final.
 
 ## Code shared with other clubs
+The scoring itself lives in the `uspsa_core/` package (`parse_report`, `check_report`, `person_rows`, `Person`, `member_key`); `standings.py`, `tools/check_scores.py`, the personal season page (`~/Claude/my-2026-season/my_season.py`) and the Downloads watcher all import it, so fix scoring there once. After changing it, run `python3 -m unittest discover -s tests` and make sure rebuilt outputs are unchanged unless the change is meant to alter them.
+
 `standings.py` and `template.html` are shared: `python3 standings.py FOLDER` builds any club folder that has a `club.json` (title, subtitle, `prefix` stripped from match names, `aliases`, `member_fixes`) and `matches/YYYY/`. This repo's own settings are in `club.json`. Other clubs' folders keep their own `club.json` and data outside this repo, so fix scoring here once and rebuild them. `tools/check_scores.py FOLDER...` and `tools/file_report.py FOLDER` take a folder too.
 
 Scoring notes: Fixed Time stages count the points shot as-is; every other stage is scaled against the division's best hit factor. Each match in `data.json` also lists every stage's winner per division, shown under "Matches this season".
